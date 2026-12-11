@@ -97,7 +97,7 @@ function senderDomain(from: string): string {
  * network fault rather than a missing secret. Fail at boot with the real reason.
  */
 if (Boolean(parsed.SMTP_USER) !== Boolean(parsed.SMTP_PASSWORD)) {
-  throw new Error("SMTP_USER and SMTP_PASSWORD must be set together, or both left empty");
+  throw new Error("SMTP_USER and SMTP_PASSWORD must be set together, or both left unset");
 }
 
 if (parsed.APP_ENV === "production") {

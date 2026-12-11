@@ -21,4 +21,8 @@ export {
   mapDuffelOffers,
   parseIso8601DurationMinutes
 } from "./duffel-flight-search";
-export { createFlightSearchProvider, type FlightSearchProvider } from "./flight-search";
+export {
+  createFlightSearchProvider,
+  getFlightSearchProvider,
+  type FlightSearchProvider
+} from "./flight-search";

@@ -22,6 +22,9 @@ jobs:
     name: E2E (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      # The same placeholder, for the same reason, as the e2e job in ci.yml.
+      DUFFEL_ACCESS_TOKEN: duffel_test_placeholder
     strategy:
       fail-fast: false
       matrix:

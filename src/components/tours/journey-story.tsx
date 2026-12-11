@@ -1,148 +1,116 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import type { Tour } from "@/shared/tours";
-import { cn } from "@/shared/utils";
 
 type DayLine = { day: string; text: string };
 
 /**
- * The itinerary told as one continuous story. On a wide screen a photograph
- * stays pinned beside the text and fades into the next place as each chapter
- * reaches the middle of the screen; on a phone each chapter simply carries its
- * own photograph. Nothing needs a click: the days are read by scrolling.
+ * The itinerary as a sequence of full-screen scenes, one per place. Each scene
+ * is pinned under the header and the next slides up over it, so the journey
+ * plays like a film: the photograph settles in, then the number, the place and
+ * its days rise into view line by line. Nothing needs a click.
+ *
+ * Motion is added, never required: the words are in the page from the first
+ * render, and only once this component has mounted, and the reader has not
+ * asked for less motion, are scenes that have not been reached held back.
  */
 export function JourneyStory({ tour }: { tour: Tour }) {
   const t = useTranslations("Tours");
-  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
-  const [active, setActive] = useState(0);
-  // The furthest chapter reached so far. Pinned photographs are only mounted up
-  // to one past it, so the next one is ready to fade in without all seven
-  // full-size photographs downloading the moment the story comes into view.
-  const [reached, setReached] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
   const total = tour.chapters.length;
 
   useEffect(() => {
-    // A thin band across the middle of the screen: the chapter inside it is
-    // the one being read, so its photograph is the one shown.
+    const root = rootRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const scenes = [...root.querySelectorAll<HTMLElement>(".tour-scene")];
+    // A scene already on screen when the page loads is shown as it is; only
+    // the ones still below wait to arrive.
+    for (const scene of scenes) {
+      if (scene.getBoundingClientRect().top < window.innerHeight * 0.6)
+        scene.classList.add("is-in");
+    }
+    root.dataset.animate = "on";
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const index = Number((entry.target as HTMLElement).dataset.index);
-            setActive(index);
-            setReached((current) => Math.max(current, index));
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: "-48% 0px -48% 0px" }
+      // Triggered by position rather than by how much of the scene shows, so
+      // it fires on any screen height, a phone on its side included.
+      { threshold: 0, rootMargin: "0px 0px -25% 0px" }
     );
-    for (const element of chapterRefs.current) if (element) observer.observe(element);
+    for (const scene of scenes) if (!scene.classList.contains("is-in")) observer.observe(scene);
     return () => observer.disconnect();
   }, []);
 
-  const current = tour.chapters[active] ?? tour.chapters[0];
-
   return (
-    <div className="tour-story">
-      <div aria-hidden="true" className="tour-story-media">
-        <div className="tour-story-frame">
-          {tour.chapters.map((chapter, index) =>
-            index > reached + 1 ? null : (
-              <Image
-                alt=""
-                className={cn("tour-story-photo object-cover", index === active && "is-active")}
-                fill
-                key={chapter.key}
-                quality={90}
-                sizes="(min-width: 1024px) 80vw, 100vw"
-                src={chapter.image}
-              />
-            )
-          )}
-          <div className="tour-story-shade" />
-          <ol className="tour-story-index">
-            {tour.chapters.map((chapter, index) => (
-              <li className={index === active ? "is-active" : undefined} key={chapter.key}>
-                {t(`${tour.key}.chapters.${chapter.key}.name`)}
-              </li>
-            ))}
-          </ol>
-          {current ? (
-            <p className="tour-story-caption" key={current.key}>
-              <span className="tour-story-count">
-                {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-              </span>
-              <span className="font-display block text-[2.4rem] leading-none">
-                {t(`${tour.key}.chapters.${current.key}.name`)}
-              </span>
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="tour-story-text">
-        {tour.chapters.map((chapter, index) => {
-          const days = t.raw(`${tour.key}.chapters.${chapter.key}.days`) as DayLine[];
-          const range =
-            chapter.firstDay === chapter.lastDay
-              ? t("dayLabel", { day: chapter.firstDay })
-              : t("daysRange", { first: chapter.firstDay, last: chapter.lastDay });
-          return (
-            <article
-              className={cn("tour-chapter", index === active && "is-active")}
-              data-index={index}
-              key={chapter.key}
-              ref={(element) => {
-                chapterRefs.current[index] = element;
-              }}
-            >
-              <div className="tour-chapter-photo">
+    <div className="tour-journey" ref={rootRef}>
+      {tour.chapters.map((chapter, index) => {
+        const days = t.raw(`${tour.key}.chapters.${chapter.key}.days`) as DayLine[];
+        const range =
+          chapter.firstDay === chapter.lastDay
+            ? t("dayLabel", { day: chapter.firstDay })
+            : t("daysRange", { first: chapter.firstDay, last: chapter.lastDay });
+        // Each line arrives a beat after the one above it.
+        let beat = 0;
+        const line = (): CSSProperties => ({ "--i": beat++ }) as CSSProperties;
+        return (
+          <Fragment key={chapter.key}>
+            <article className="tour-scene" style={{ zIndex: index + 1 }}>
+              <div className="tour-scene-photo">
                 <Image
                   alt=""
                   className="object-cover"
                   fill
                   quality={90}
-                  sizes="92vw"
+                  sizes="100vw"
                   src={chapter.image}
                 />
               </div>
-              <p className="eyebrow">{range}</p>
-              <h3 className="font-display mt-3 text-[2.4rem] leading-[1.05]">
-                {t(`${tour.key}.chapters.${chapter.key}.name`)}
-              </h3>
-              <p className="font-display mt-3 text-lg italic text-[color:var(--ink-soft)]">
-                {t(`${tour.key}.chapters.${chapter.key}.mood`)}
-              </p>
-              <ol className="mt-7">
-                {days.map((line) => (
-                  <li className="tour-chapter-day" key={line.day}>
-                    <span className="tour-chapter-day-label">
-                      {t("dayLabel", { day: line.day })}
-                    </span>
-                    <span>{line.text}</span>
-                  </li>
+              <div aria-hidden="true" className="tour-scene-shade" />
+              <div className="tour-scene-body">
+                <p aria-hidden="true" className="tour-scene-number tour-scene-line" style={line()}>
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="tour-eyebrow on-dark tour-scene-line mt-4" style={line()}>
+                  {range}
+                </p>
+                <h3 className="font-display tour-scene-title tour-scene-line mt-4" style={line()}>
+                  {t(`${tour.key}.chapters.${chapter.key}.name`)}
+                </h3>
+                <p className="tour-scene-mood tour-scene-line mt-4" style={line()}>
+                  {t(`${tour.key}.chapters.${chapter.key}.mood`)}
+                </p>
+                <ol className="tour-scene-days mt-7">
+                  {days.map((day) => (
+                    <li className="tour-scene-line" key={day.day} style={line()}>
+                      <span>{t("dayLabel", { day: day.day })}</span>
+                      <span>{day.text}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="tour-scene-stay tour-scene-line mt-6" style={line()}>
+                  {t("starsLabel", { count: chapter.stars })} ·{" "}
+                  <b>{t(`${tour.key}.chapters.${chapter.key}.stay`)}</b>
+                </p>
+              </div>
+              <ol aria-hidden="true" className="tour-scene-progress">
+                {tour.chapters.map((other, otherIndex) => (
+                  <li className={otherIndex === index ? "is-current" : undefined} key={other.key} />
                 ))}
               </ol>
-              <p className="mt-6 text-sm text-[color:var(--ink-soft)]">
-                {t("stay")} ·{" "}
-                <span className="font-semibold text-[color:var(--ink)]">
-                  {t(`${tour.key}.chapters.${chapter.key}.stay`)}
-                </span>{" "}
-                <span
-                  aria-label={t("starsLabel", { count: chapter.stars })}
-                  className="tracking-[1px] text-[#8a6416]"
-                  role="img"
-                >
-                  {"★".repeat(chapter.stars)}
-                </span>
-              </p>
             </article>
-          );
-        })}
-      </div>
+            {index < total - 1 ? <div aria-hidden="true" className="tour-scene-pause" /> : null}
+          </Fragment>
+        );
+      })}
     </div>
   );
 }

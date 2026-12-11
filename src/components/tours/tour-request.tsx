@@ -280,7 +280,7 @@ export function TourRequestProvider({ slug, children }: { slug: TourSlug; childr
                 <legend className="mb-2 text-xs font-semibold text-[color:var(--ink-soft)]">
                   {t("form.prefer")}
                 </legend>
-                <div className="tour-segment tour-segment-light">
+                <div className="tour-segment-light">
                   {(["PHONE", "EMAIL"] as const).map((method) => (
                     <label key={method}>
                       <input

@@ -196,15 +196,21 @@
 }
 
 /*
- * Tours. The packaged-tour pages are the one place the site sells with motion:
- * a card that grows into the page, a journey whose photograph changes as it is
- * read, and sections that rise in as they scroll into view. Every effect is an
+ * Tours. The packaged-tour pages are the one place the site sells with motion,
+ * and they sell a luxury trip, so the motion is slow and quiet: a card that
+ * grows into the page, a journey told in full-screen scenes that slide over one
+ * another, words that rise in line by line, and gold rules that draw in. Every effect is an
  * enhancement: without view transitions, scroll timelines or @starting-style
  * the page is simply static, and a reader who asks for less motion gets none.
  */
 :root {
   --tour-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* A long, soft settle: the easing used for everything a reader watches arrive. */
+  --tour-lux: cubic-bezier(0.16, 1, 0.3, 1);
   --tour-gold: #e3c27a;
+  /* The same gold, dark enough to read as text on ivory (5:1). */
+  --tour-gold-ink: #8a6416;
+  --tour-night: #0b1220;
 }
 
 ::view-transition-group(*) {
@@ -252,12 +258,12 @@
   }
 }
 
-@keyframes tour-wash {
+@keyframes tour-underline {
   from {
-    background-size: 0% 100%;
+    background-size: 0% 1px;
   }
   to {
-    background-size: 100% 100%;
+    background-size: 100% 1px;
   }
 }
 
@@ -286,11 +292,13 @@
     height: 52px;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     border-radius: 999px;
-    padding: 0 26px;
-    font-size: 0.92rem;
-    font-weight: 620;
+    padding: 0 30px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     cursor: pointer;
     transition:
       transform 400ms var(--tour-ease),
@@ -383,7 +391,7 @@
   }
 
   .tour-enter {
-    animation: tour-rise 1s var(--tour-ease) both;
+    animation: tour-rise 1.4s var(--tour-lux) both;
     animation-delay: var(--d, 0s);
   }
   .tour-hero-photo {
@@ -412,165 +420,259 @@
   }
 
   /*
-   * "Everything included": one sentence, with each thing it covers lit by a
-   * soft gold wash that paints in as the sentence scrolls into view.
+   * The small letterspaced label above a heading, led by a thin gold rule.
+   * Champagne on dark ground; a deeper gold on ivory, so it still reads.
+   */
+  .tour-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--tour-gold-ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .tour-eyebrow::before,
+  .tour-eyebrow.is-centered::after {
+    width: 36px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    opacity: 0.7;
+  }
+  .tour-eyebrow.on-dark {
+    color: var(--tour-gold);
+  }
+
+  /*
+   * "Everything included": one sentence, with each thing it covers given a
+   * fine gold underline that draws in as the sentence scrolls into view.
    */
   .tour-included-band {
     background: linear-gradient(180deg, var(--sand-soft), var(--ivory));
   }
   .tour-hl {
-    /* The wash bleeds a hair past the words without moving them. */
-    margin: 0 -0.1em;
-    padding: 0 0.1em;
-    border-radius: 0.2em;
-    background-image: linear-gradient(transparent 58%, rgb(227 194 122 / 45%) 58%);
+    background-image: linear-gradient(var(--tour-gold-ink), var(--tour-gold-ink));
+    background-position: 0 92%;
     background-repeat: no-repeat;
-    background-size: 100% 100%;
+    background-size: 100% 1px;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
 
   /*
-   * The journey as a story: on a wide screen a photograph stays pinned beside
-   * the text and fades into the next place; on a phone each chapter carries
-   * its own photograph and the pinned frame is not drawn at all.
+   * The journey, told in full-screen scenes. Every scene is pinned under the
+   * header and the next one slides up over it, so each place arrives like a
+   * curtain drawing across the last. A short pause between scenes leaves time
+   * to read before the next one starts to rise.
    */
-  .tour-story {
-    display: block;
-  }
-  .tour-story-media {
-    display: none;
-  }
-  .tour-chapter {
-    padding: 0 0 72px;
-  }
-  .tour-chapter-photo {
+  .tour-journey {
     position: relative;
-    aspect-ratio: 4 / 3;
-    margin-bottom: 28px;
-    overflow: hidden;
-    border-radius: 24px;
+    isolation: isolate;
+    background: var(--tour-night);
   }
-  .tour-chapter-day {
+  .tour-scene {
+    position: sticky;
+    top: 4rem;
+    display: flex;
+    height: calc(100svh - 4rem);
+    min-height: 34rem;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #ffffff;
+    background: var(--tour-night);
+    box-shadow: 0 -40px 80px rgb(0 0 0 / 45%);
+  }
+  .tour-scene-pause {
+    height: 45svh;
+  }
+  .tour-scene-photo {
+    position: absolute;
+    inset: 0;
+  }
+  .tour-scene-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, rgb(8 12 22 / 92%) 0%, rgb(8 12 22 / 55%) 40%, transparent 75%),
+      linear-gradient(90deg, rgb(8 12 22 / 72%) 0%, rgb(8 12 22 / 38%) 42%, transparent 68%);
+  }
+  .tour-scene-body {
+    position: relative;
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+    padding-bottom: clamp(104px, 14svh, 140px);
+  }
+  .tour-scene-number {
+    color: var(--tour-gold);
+    font-family: var(--font-display, "Iowan Old Style", Georgia, serif);
+    font-size: clamp(3.2rem, 7vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    opacity: 0.9;
+  }
+  .tour-scene-title {
+    font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+    line-height: 0.98;
+  }
+  .tour-scene-mood {
+    max-width: 34rem;
+    color: rgb(255 255 255 / 88%);
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    font-style: italic;
+  }
+  .tour-scene-days {
+    display: grid;
+    max-width: 36rem;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tour-scene-days li {
     display: grid;
     grid-template-columns: 5.5rem 1fr;
-    gap: 12px;
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-    line-height: 1.6;
+    gap: 14px;
+    padding: 11px 0;
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    color: rgb(255 255 255 / 86%);
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
-  .tour-chapter-day-label {
+  .tour-scene-days li > span:first-child {
     padding-top: 2px;
-    color: #a4522a;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    color: var(--tour-gold);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
-  @media (min-width: 1024px) {
-    .tour-story {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 72px;
-      align-items: start;
-    }
-    .tour-story-media {
-      position: sticky;
-      top: calc(4rem + 24px);
-      display: block;
-      /* Leaves room under the frame for the floating price bar. */
-      height: calc(100svh - 4rem - 128px);
-    }
-    .tour-story-frame {
-      position: relative;
-      height: 100%;
-      overflow: hidden;
-      border-radius: 32px;
-      background: var(--ink);
-      box-shadow: 0 30px 80px rgb(16 35 63 / 18%);
-    }
-    .tour-story-photo {
-      opacity: 0;
-      transform: scale(1.08);
-      transition:
-        opacity 1.1s var(--tour-ease),
-        transform 7s var(--tour-ease);
-    }
-    .tour-story-photo.is-active {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .tour-story-shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgb(9 23 43 / 35%) 0%,
-        transparent 30%,
-        transparent 55%,
-        rgb(9 23 43 / 70%) 100%
-      );
-    }
-    .tour-story-caption {
-      position: absolute;
-      bottom: 32px;
-      left: 36px;
-      color: #ffffff;
-      animation: tour-rise 900ms var(--tour-ease) both;
-    }
-    .tour-story-count {
-      display: block;
-      margin-bottom: 10px;
-      color: rgb(255 255 255 / 75%);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-    }
-    .tour-story-index {
-      position: absolute;
-      top: 32px;
-      right: 32px;
-      display: grid;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      color: rgb(255 255 255 / 55%);
-      font-size: 0.78rem;
-      font-weight: 600;
-      list-style: none;
-      text-align: right;
-    }
-    .tour-story-index li {
-      transition:
-        color 600ms ease,
-        transform 600ms var(--tour-ease);
-    }
-    .tour-story-index li.is-active {
-      color: #ffffff;
-      transform: translateX(-6px);
-    }
-    .tour-chapter {
+  .tour-scene-stay {
+    color: rgb(255 255 255 / 75%);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .tour-scene-stay b {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .tour-scene-progress {
+    position: absolute;
+    right: max(24px, calc((100% - 1180px) / 2));
+    bottom: clamp(108px, 14svh, 144px);
+    display: none;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tour-scene-progress li {
+    width: 28px;
+    height: 1px;
+    background: rgb(255 255 255 / 28%);
+  }
+  .tour-scene-progress li.is-current {
+    background: var(--tour-gold);
+  }
+  @media (min-width: 768px) {
+    .tour-scene-progress {
       display: flex;
-      min-height: 78svh;
-      flex-direction: column;
-      justify-content: center;
-      padding: 48px 0 48px 28px;
-      border-left: 2px solid var(--line);
-      transition: border-color 600ms ease;
     }
-    .tour-chapter.is-active {
-      border-left-color: var(--tour-gold);
+  }
+  /* A shorter screen: smaller numerals and tighter days, so a scene still fits. */
+  @media (max-height: 860px) {
+    .tour-scene-number {
+      font-size: 3rem;
     }
-    .tour-chapter-photo {
+    .tour-scene-title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+    }
+    .tour-scene-days li {
+      padding: 8px 0;
+    }
+  }
+  /*
+   * Too short to pin a whole scene (a laptop with a lot of browser around it,
+   * a phone on its side): the scenes simply follow one another, each at least
+   * a screen tall, so nothing is ever cut off or hidden behind the price bar.
+   */
+  @media (max-height: 700px) {
+    .tour-scene {
+      position: relative;
+      top: auto;
+      height: auto;
+      min-height: calc(100svh - 4rem);
+      padding-top: 5rem;
+    }
+    .tour-scene-pause {
       display: none;
     }
   }
+  @media (max-width: 640px) {
+    .tour-scene-shade {
+      background: linear-gradient(
+        0deg,
+        rgb(8 12 22 / 94%) 0%,
+        rgb(8 12 22 / 72%) 55%,
+        rgb(8 12 22 / 30%) 100%
+      );
+    }
+    .tour-scene-days li {
+      grid-template-columns: 4.5rem 1fr;
+      padding: 8px 0;
+      font-size: 0.88rem;
+    }
+    .tour-scene-body {
+      width: calc(100% - 40px);
+      padding-bottom: 96px;
+    }
+  }
 
-  /* Economy or Business: a sliding pill and two crossfading photographs. */
+  /*
+   * Arrival. Only once the page has said it will animate (and the reader has
+   * not asked for less motion) does anything start hidden: without script, or
+   * with reduced motion, every word is simply there.
+   */
+  .tour-journey[data-animate="on"] .tour-scene-photo {
+    transform: scale(1.14);
+    transition: transform 2.8s var(--tour-lux);
+  }
+  .tour-journey[data-animate="on"] .tour-scene.is-in .tour-scene-photo {
+    transform: scale(1);
+  }
+  .tour-journey[data-animate="on"] .tour-scene-line {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 1.2s var(--tour-lux),
+      transform 1.6s var(--tour-lux);
+    transition-delay: calc(200ms + var(--i, 0) * 110ms);
+  }
+  .tour-journey[data-animate="on"] .tour-scene.is-in .tour-scene-line {
+    opacity: 1;
+    transform: none;
+  }
+  .tour-journey[data-animate="on"] .tour-scene .tour-eyebrow::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s var(--tour-lux) 450ms;
+  }
+  .tour-journey[data-animate="on"] .tour-scene.is-in .tour-eyebrow::before {
+    transform: scaleX(1);
+  }
+
+  /*
+   * Economy or Business: two words with a gold rule that slides beneath the
+   * one chosen, over two photographs that crossfade.
+   */
   .tour-cabin-photo {
     transition:
-      opacity 1.2s var(--tour-ease),
-      transform 6s var(--tour-ease);
+      opacity 1.6s var(--tour-lux),
+      transform 8s var(--tour-lux);
   }
   .tour-cabin-photo.is-off {
     opacity: 0;
@@ -580,61 +682,83 @@
     position: relative;
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
-    padding: 5px;
-    border: 1px solid rgb(255 255 255 / 22%);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 12%);
-    backdrop-filter: blur(10px);
+    gap: 36px;
+    padding-bottom: 12px;
+  }
+  .tour-segment::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: rgb(255 255 255 / 22%);
+    content: "";
   }
   .tour-segment-pill {
     position: absolute;
-    top: 5px;
-    left: 5px;
-    width: calc(50% - 5px);
-    height: calc(100% - 10px);
-    border-radius: 999px;
-    background: #ffffff;
-    transition:
-      transform 600ms var(--tour-ease),
-      background-color 400ms ease;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: calc(50% - 18px);
+    height: 1px;
+    background: var(--tour-gold);
+    transition: transform 900ms var(--tour-lux);
   }
   .tour-segment.is-second .tour-segment-pill {
-    transform: translateX(100%);
-    background: var(--tour-gold);
+    transform: translateX(calc(100% + 36px));
   }
   .tour-segment > button {
     position: relative;
-    height: 46px;
-    padding: 0 30px;
-    color: #ffffff;
-    font-size: 0.9rem;
+    padding: 6px 0;
+    color: rgb(255 255 255 / 60%);
+    font-size: 0.78rem;
     font-weight: 600;
+    letter-spacing: 0.24em;
+    text-align: left;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: color 400ms ease;
+    transition: color 500ms ease;
   }
   .tour-segment > button[aria-pressed="true"] {
-    color: var(--ink);
+    color: #ffffff;
   }
   .tour-swap {
     position: absolute;
     inset: 0;
     transition:
-      opacity 600ms var(--tour-ease),
-      transform 600ms var(--tour-ease),
-      visibility 600ms;
+      opacity 900ms var(--tour-lux),
+      transform 900ms var(--tour-lux),
+      visibility 900ms;
+  }
+  .tour-contact {
+    cursor: pointer;
+    transition: color 500ms ease;
+  }
+  .tour-contact:hover {
+    color: var(--tour-gold);
+  }
+  .tour-contact .tour-arrow {
+    transition: transform 700ms var(--tour-lux);
+  }
+  .tour-contact:hover .tour-arrow {
+    transform: translateX(6px);
   }
   .tour-swap.is-off {
     visibility: hidden;
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 
   /* The same segmented control on white, for the request form's channel choice. */
   .tour-segment-light {
+    position: relative;
     display: grid;
-    border-color: var(--line);
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
     background: var(--ivory);
-    backdrop-filter: none;
   }
   .tour-segment-light label {
     display: block;
@@ -678,14 +802,15 @@
     width: min(760px, calc(100% - 24px));
     align-items: center;
     gap: 14px;
-    padding: 8px 8px 8px 22px;
+    padding: 8px 8px 8px 24px;
+    border: 1px solid rgb(227 194 122 / 22%);
     border-radius: 999px;
-    background: rgb(16 35 63 / 92%);
+    background: rgb(11 18 32 / 90%);
     color: #ffffff;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 30%);
     transform: translate(-50%, 140%);
-    transition: transform 700ms var(--tour-ease);
+    transition: transform 1s var(--tour-lux);
   }
   .tour-bar.is-visible {
     transform: translate(-50%, 0);
@@ -790,8 +915,8 @@
 }
 
 /*
- * Sections rise in, the included things are lit, and each day of the journey
- * arrives as it scrolls into view, on the browser's own scroll timeline. Where that is missing, or the reader asks
+ * Sections rise in and the included things are underlined as they scroll into
+ * view, on the browser's own scroll timeline. Where that is missing, or the reader asks
  * for less motion, everything is simply there.
  */
 @supports (animation-timeline: view()) {
@@ -802,14 +927,9 @@
       animation-range: entry 0% entry 70%;
     }
     .tour-hl {
-      animation: tour-wash linear both;
+      animation: tour-underline linear both;
       animation-timeline: view();
-      animation-range: entry 30% cover 45%;
-    }
-    .tour-chapter-day {
-      animation: tour-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 35% cover 45%;
     }
   }
 }

@@ -29,12 +29,14 @@ export function PriceBar({ tour, heroId }: { tour: Tour; heroId: string }) {
       className={cn("tour-bar", visible && "is-visible")}
       inert={!visible}
     >
-      <span className="hidden text-sm text-white/70 sm:block">{t(`${tour.key}.name`)}</span>
+      <span className="font-display hidden text-lg text-white/85 sm:block">
+        {t(`${tour.key}.name`)}
+      </span>
       {/* Price and label stack on a narrow phone and sit side by side above
           it, so neither the label nor the button ever breaks across lines. */}
       <span className="ml-auto flex flex-col items-end leading-none sm:flex-row sm:items-baseline sm:gap-2">
         <span className="font-display text-2xl">{formatUsd(tour.priceUsd)}</span>
-        <span className="mt-1 whitespace-nowrap text-xs text-white/70 sm:mt-0 sm:text-sm">
+        <span className="mt-1 whitespace-nowrap text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-white/70 sm:mt-0 sm:text-[0.68rem]">
           {t("allInclusive")}
         </span>
       </span>

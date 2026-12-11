@@ -101,7 +101,7 @@ export default async function TourPage({ params }: { params: Params }) {
           <div className="shell flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pb-16 pt-32 sm:pb-20">
             <div>
               <p
-                className="tour-enter text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white/75"
+                className="tour-enter tour-eyebrow on-dark"
                 style={{ "--d": "0.15s" } as CSSProperties}
               >
                 {t(`${tour.key}.dates`)}
@@ -120,7 +120,7 @@ export default async function TourPage({ params }: { params: Params }) {
               </p>
             </div>
             <div className="tour-enter sm:text-right" style={{ "--d": "0.45s" } as CSSProperties}>
-              <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-white/75">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-white/75">
                 {t("perPersonAllInclusive")}
               </p>
               <p className="font-display mb-6 mt-1.5 text-[3.4rem] leading-none">
@@ -145,14 +145,14 @@ export default async function TourPage({ params }: { params: Params }) {
         </section>
 
         {/* What the price covers, said as one sentence rather than a grid of
-            icons: each thing included is lit as it scrolls into view. */}
+            icons: each thing included is underlined in gold as it scrolls in. */}
         <section className="tour-included-band">
-          <div className="shell max-w-4xl py-24 text-center sm:py-32">
-            <p className="eyebrow tour-reveal">{t("includedEyebrow")}</p>
-            <h2 className="tour-reveal font-display mt-4 text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.04]">
+          <div className="shell max-w-4xl py-28 text-center sm:py-40">
+            <p className="tour-eyebrow is-centered tour-reveal">{t("includedEyebrow")}</p>
+            <h2 className="tour-reveal font-display mt-6 text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">
               {t("includedTitle")}
             </h2>
-            <p className="tour-reveal font-display mt-10 text-[clamp(1.35rem,2.3vw,1.9rem)] leading-[1.6] text-[color:var(--ink)]">
+            <p className="tour-reveal font-display mt-12 text-[clamp(1.35rem,2.3vw,1.85rem)] leading-[1.75] text-[color:var(--ink)]">
               {t.rich(`${tour.key}.included`, {
                 hl: (chunks) => <span className="tour-hl">{chunks}</span>
               })}
@@ -163,26 +163,27 @@ export default async function TourPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        <section className="pb-24 sm:pb-32">
-          <div className="shell">
-            <div className="tour-reveal mb-14 text-center sm:mb-20">
-              <p className="eyebrow">{t("journeyEyebrow")}</p>
-              <h2 className="font-display mt-3 text-[clamp(2.2rem,4vw,3rem)] leading-[1.05]">
-                {t("journeyTitle")}
-              </h2>
-            </div>
-            <JourneyStory tour={tour} />
+        <section>
+          <div className="shell tour-reveal pb-20 pt-4 text-center sm:pb-28">
+            <p className="tour-eyebrow is-centered">{t("journeyEyebrow")}</p>
+            <h2 className="font-display mt-6 text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">
+              {t("journeyTitle")}
+            </h2>
           </div>
+          {/* Edge to edge: each place fills the screen. */}
+          <JourneyStory tour={tour} />
         </section>
 
         <CabinToggle tour={tour} />
 
-        <section className="py-20 sm:py-24">
+        <section className="py-24 sm:py-32">
           <div className="shell max-w-2xl text-center">
-            <p className="eyebrow tour-reveal">{t("goodToKnowTitle")}</p>
-            <ul className="tour-reveal mt-6 grid gap-3 leading-7 text-[color:var(--ink-soft)]">
+            <p className="tour-eyebrow is-centered tour-reveal">{t("goodToKnowTitle")}</p>
+            <ul className="tour-reveal mt-8 leading-7 text-[color:var(--ink-soft)]">
               {goodToKnow.map((line) => (
-                <li key={line}>{line}</li>
+                <li className="border-t border-[var(--line)] py-4 first:border-t-0" key={line}>
+                  {line}
+                </li>
               ))}
             </ul>
           </div>
@@ -199,7 +200,7 @@ export default async function TourPage({ params }: { params: Params }) {
           />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgb(9_23_43/50%)]" />
           <div className="tour-reveal px-6 py-24">
-            <h2 className="font-display mb-8 text-[clamp(2.4rem,4.6vw,3.4rem)]">
+            <h2 className="font-display mb-10 text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">
               {t("closingTitle")}
             </h2>
             {open ? (

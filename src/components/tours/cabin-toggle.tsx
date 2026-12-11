@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTourRequest } from "@/components/tours/tour-request";
 import { formatUsd } from "@/components/tours/format";
 import type { Tour } from "@/shared/tours";
 import { cn } from "@/shared/utils";
+import { TourPhoto } from "@/components/tours/tour-photo";
 
 /**
  * Economy or Business, shown rather than described: the choice crossfades the
@@ -21,19 +21,13 @@ export function CabinToggle({ tour }: { tour: Tour }) {
 
   return (
     <section className="tour-cabin relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-[var(--tour-night)] text-white">
-      <Image
-        alt=""
-        className={cn("tour-cabin-photo -z-20 object-cover", business && "is-off")}
-        fill
-        quality={90}
+      <TourPhoto
+        className={cn("tour-cabin-photo -z-20", business && "is-off")}
         sizes="100vw"
         src={tour.cabinImages.economy}
       />
-      <Image
-        alt=""
-        className={cn("tour-cabin-photo -z-20 object-cover", !business && "is-off")}
-        fill
-        quality={90}
+      <TourPhoto
+        className={cn("tour-cabin-photo -z-20", !business && "is-off")}
         sizes="100vw"
         src={tour.cabinImages.business}
       />

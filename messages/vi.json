@@ -277,28 +277,15 @@
   "Tours": {
     "indexEyebrow": "Hành trình đặc biệt",
     "indexTitle": "Về Việt Nam, để tôi lo hết",
-    "indexDescription": "Khởi hành cố định từ San Francisco. Vé máy bay, visa, khách sạn và hướng dẫn viên, tôi lo trọn gói.",
-    "fromPerPerson": "Giá từ, mỗi người",
-    "from": "Chỉ từ",
-    "perPerson": "mỗi người",
-    "open": "Xem hành trình",
+    "indexDescription": "Khởi hành cố định từ San Francisco, trọn gói: vé máy bay, khách sạn, xe đưa đón, ăn uống, tham quan và visa.",
     "openLabel": "Xem hành trình {name}",
     "back": "Tất cả hành trình",
     "request": "Đăng ký tour này",
-    "includedLabel": "Giá đã bao gồm",
-    "routeEyebrow": "Lộ trình",
-    "routeTitle": "Sáu điểm đến, một chuyến đi nhẹ nhàng",
-    "nights": "{count} đêm",
-    "onTheCruise": "Ngủ trên du thuyền",
     "journeyEyebrow": "Hành trình",
-    "journeyTitle": "Chọn một vùng để xem từng ngày",
-    "seeDays": "Xem từng ngày",
-    "daysRange": "Ngày {first} đến {last}",
+    "journeyTitle": "Mười bốn ngày, thong thả",
     "dayLabel": "Ngày {day}",
     "stay": "Lưu trú",
     "starsLabel": "{count} sao",
-    "previous": "Vùng trước",
-    "next": "Vùng sau",
     "close": "Đóng",
     "upgradeEyebrow": "Nâng hạng tùy chọn",
     "upgradeTitle": "Nâng tầm chuyến đi.",
@@ -306,13 +293,10 @@
     "cabinLabel": "Hạng ghế",
     "economy": "Phổ thông",
     "business": "Thương gia",
-    "economyLine": "Đã gồm vé máy bay và khách sạn",
+    "economyLine": "Mỗi người, trọn gói",
     "businessTitle": "Ghế nằm phẳng, cả hai chiều",
     "businessLine": "Hỏi tôi giá nâng hạng",
-    "detailsEyebrow": "Chi tiết",
-    "detailsTitle": "Giá đã bao gồm những gì",
-    "includedTitle": "Bao gồm",
-    "notIncludedTitle": "Không bao gồm",
+    "includedTitle": "Mọi thứ đều đã bao gồm.",
     "goodToKnowTitle": "Cần biết",
     "closingTitle": "Khi nào anh chị sẵn sàng.",
     "form": {
@@ -344,30 +328,23 @@
     },
     "classicDiscovery": {
       "name": "Vietnam Classic Discovery",
-      "tagline": "Sang trọng và thảnh thơi từ đầu đến cuối.",
+      "tagline": "Trọn gói mọi thứ, từ San Francisco đi và về.",
       "badge": "14 ngày · Tháng 4, 2027",
       "dates": "14 ngày · 1 đến 14 tháng 4, 2027",
-      "summary": "Phú Quốc, Vịnh Hạ Long, Hội An",
-      "metaDescription": "Hành trình 14 ngày từ San Francisco: Phú Quốc, Hà Nội, Ninh Bình, du thuyền Vịnh Hạ Long, Hội An và Sài Gòn. Gồm vé máy bay, visa, khách sạn và hướng dẫn viên, giá từ 4.200 USD mỗi người.",
-      "included": {
-        "flights": "Vé máy bay từ SFO",
-        "visa": "Lo trọn visa",
-        "hotels": "11 đêm, khách sạn 4 và 5 sao",
-        "guides": "Hướng dẫn viên và vé tham quan",
-        "meals": "27 bữa ăn"
-      },
-      "stops": {
-        "phuQuoc": "Phú Quốc",
-        "hanoi": "Hà Nội",
-        "ninhBinh": "Ninh Bình",
-        "haLong": "Vịnh Hạ Long",
-        "hoiAn": "Hội An",
-        "saigon": "Sài Gòn"
-      },
-      "regions": {
+      "summary": "Trọn gói · Phú Quốc, Vịnh Hạ Long, Hội An",
+      "metaDescription": "Hành trình 14 ngày khắp Việt Nam từ San Francisco, trọn gói: vé máy bay khứ hồi, khách sạn, xe đưa đón, ăn uống, tham quan có hướng dẫn và visa. 4.200 USD mỗi người.",
+      "goodToKnowList": [
+        "Hạng Thương gia là khoản tùy chọn duy nhất; mọi thứ khác đã có trong giá.",
+        "Khách sạn có thể được thay bằng nơi tương đương.",
+        "Các điểm dừng ở đảo và du thuyền tùy thời tiết.",
+        "Gửi yêu cầu chưa giữ chỗ. Tôi xác nhận mọi chi tiết với anh chị trước."
+      ],
+      "included": "<hl>Vé máy bay khứ hồi</hl> từ San Francisco và <hl>mọi chặng bay trong Việt Nam</hl>. <hl>Mười một đêm</hl> ở khách sạn bốn và năm sao, trong đó một đêm trên <hl>du thuyền Vịnh Hạ Long</hl>. <hl>Mọi chuyến xe đưa đón</hl>, <hl>mọi bữa ăn</hl>, <hl>mọi chuyến tham quan có hướng dẫn và vé vào cửa</hl>, cùng <hl>visa Việt Nam</hl> của anh chị.",
+      "includedCloser": "Không phải tự đặt gì, không phải cộng thêm gì. Anh chị chỉ việc tận hưởng Việt Nam, đẹp đẽ và thoải mái.",
+      "chapters": {
         "phuQuoc": {
           "name": "Phú Quốc",
-          "short": "Phú Quốc",
+          "mood": "Thị trấn hoàng hôn, những vịnh nhỏ yên bình và cáp treo vượt biển.",
           "stay": "Wyndham Garden Grandworld",
           "days": [
             {
@@ -376,41 +353,48 @@
             },
             {
               "day": "3",
-              "text": "Thị trấn Hoàng Hôn và show pháo hoa"
+              "text": "Thị trấn Hoàng Hôn và show Symphony of the Sea"
             },
             {
               "day": "4",
-              "text": "Vinpearl Safari và VinWonders"
+              "text": "Vinpearl Safari, VinWonders và Grand World"
             },
             {
               "day": "5",
-              "text": "Khám phá đảo và cáp treo vượt biển"
+              "text": "Đi cano khám phá đảo, rồi cáp treo Hòn Thơm"
             }
           ]
         },
         "hanoi": {
-          "name": "Hà Nội và Ninh Bình",
-          "short": "Hà Nội",
-          "stay": "May De Ville và The Reed",
+          "name": "Hà Nội",
+          "mood": "Nghìn năm lịch sử, thong thả trên chiếc xích lô.",
+          "stay": "May De Ville Corner Hotel",
           "days": [
             {
               "day": "6",
-              "text": "Dạo phố cổ bằng xích lô, xem múa rối nước"
-            },
+              "text": "Chùa Một Cột, Hồ Hoàn Kiếm, xích lô dạo phố cổ và múa rối nước"
+            }
+          ]
+        },
+        "ninhBinh": {
+          "name": "Ninh Bình",
+          "mood": "Núi đá vôi soi bóng trên mặt nước tĩnh lặng.",
+          "stay": "The Reed Ninh Bình",
+          "days": [
             {
               "day": "7",
-              "text": "Đi thuyền qua Tràng An"
+              "text": "Cố đô Hoa Lư, rồi thuyền nan xuôi Tràng An"
             }
           ]
         },
         "haLong": {
           "name": "Vịnh Hạ Long",
-          "short": "Vịnh Hạ Long",
+          "mood": "Một đêm trên vịnh, giữa hai nghìn hòn đảo.",
           "stay": "Du thuyền Ambassador",
           "days": [
             {
               "day": "8",
-              "text": "Ngủ đêm trên du thuyền, chèo kayak, ngắm hoàng hôn"
+              "text": "Lên du thuyền, chèo kayak hoặc bơi, ăn tối ngắm hoàng hôn"
             },
             {
               "day": "9",
@@ -419,17 +403,24 @@
           ]
         },
         "hoiAn": {
-          "name": "Hội An và Đà Nẵng",
-          "short": "Hội An",
+          "name": "Hội An",
+          "mood": "Ánh đèn lồng trên sông, phố cổ như dừng lại theo thời gian.",
           "stay": "Nesta Danang",
           "days": [
             {
               "day": "10",
-              "text": "Thuyền thúng và thả đèn hoa đăng"
-            },
+              "text": "Ngũ Hành Sơn, thuyền thúng Cẩm Thanh, Chùa Cầu và thả đèn hoa đăng"
+            }
+          ]
+        },
+        "daNang": {
+          "name": "Đà Nẵng",
+          "mood": "Khí trời Bà Nà, rồi một ngày dài bên biển.",
+          "stay": "Nesta Danang",
+          "days": [
             {
               "day": "11",
-              "text": "Bà Nà Hills và Cầu Vàng"
+              "text": "Bà Nà Hills, Cầu Vàng và chùa Linh Ứng"
             },
             {
               "day": "12",
@@ -439,40 +430,28 @@
         },
         "saigon": {
           "name": "Sài Gòn",
-          "short": "Sài Gòn",
+          "mood": "Buổi tối cuối cùng ở thành phố, rồi về nhà.",
           "stay": "T-Ritz Saigon",
           "days": [
             {
               "day": "13",
-              "text": "Dinh Độc Lập, Nhà thờ Đức Bà và chợ Bến Thành"
+              "text": "Bưu điện Thành phố, Dinh Độc Lập và chợ Bến Thành"
             },
             {
               "day": "14",
-              "text": "Buổi sáng tự do, rồi bay về Mỹ"
+              "text": "Buổi sáng tự do, rồi bay về San Francisco"
             }
           ]
         }
-      },
-      "includedList": [
-        "Vé khứ hồi từ San Francisco, cộng 4 chặng bay nội địa",
-        "Hồ sơ visa Việt Nam",
-        "11 đêm khách sạn 4 và 5 sao, gồm đêm trên du thuyền Hạ Long",
-        "27 bữa ăn, hướng dẫn viên, xe đưa đón và vé tham quan"
-      ],
-      "notIncludedList": [
-        "Một số bữa tối, để anh chị tự do khám phá",
-        "Tiền tip, bảo hiểm du lịch và phụ thu phòng đơn",
-        "Phí nâng hạng Thương gia"
-      ],
-      "goodToKnowList": [
-        "Khách sạn có thể được thay bằng nơi tương đương",
-        "Các điểm dừng ở đảo và du thuyền tùy thời tiết",
-        "Gửi yêu cầu chưa giữ chỗ. Tôi xác nhận giá và mọi chi tiết với anh chị trước."
-      ]
+      }
     },
     "orWrite": "Hoặc viết cho tôi tại",
     "indexEmpty": "Hiện chưa có chuyến khởi hành nào. Anh chị viết cho tôi, tôi sẽ báo chuyến tiếp theo.",
     "closed": "Chuyến này đã đóng đăng ký.",
-    "closedLine": "Viết cho tôi để biết chuyến tiếp theo:"
+    "closedLine": "Viết cho tôi để biết chuyến tiếp theo:",
+    "allInclusive": "trọn gói",
+    "perPersonAllInclusive": "Mỗi người, trọn gói",
+    "includedEyebrow": "Trọn gói",
+    "daysRange": "Ngày {first} đến {last}"
   }
 }

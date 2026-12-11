@@ -33,6 +33,14 @@ const contentSecurityPolicy = [
 
 export default withNextIntl({
   poweredByHeader: false,
+  /*
+   * 90 for the tour photographs, which fill the screen and soften visibly at
+   * the default; 75 stays the default everywhere else.
+   */
+  images: {
+    qualities: [75, 90],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840]
+  },
   allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     return [

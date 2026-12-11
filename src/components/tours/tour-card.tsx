@@ -24,6 +24,7 @@ export async function TourCard({ tour, priority = false }: { tour: Tour; priorit
         className="tour-card-photo -z-20 object-cover"
         fill
         priority={priority}
+        quality={90}
         sizes="(min-width: 1220px) 1180px, 100vw"
         src={tour.heroImage}
         style={{ viewTransitionName: tourPhotoTransition(tour) }}
@@ -36,7 +37,7 @@ export async function TourCard({ tour, priority = false }: { tour: Tour; priorit
         {t(`${tour.key}.badge`)}
       </span>
       <span className="absolute right-5 top-5 rounded-full bg-[var(--paper)] px-4 py-2 text-[0.82rem] text-[color:var(--ink)] sm:right-7 sm:top-7">
-        {t("from")} <span className="font-display text-lg">{formatUsd(tour.priceFromUsd)}</span>
+        <span className="font-display text-lg">{formatUsd(tour.priceUsd)}</span> {t("allInclusive")}
       </span>
       <div className="absolute inset-x-6 bottom-7 flex items-end gap-6 sm:inset-x-12 sm:bottom-11">
         <div>

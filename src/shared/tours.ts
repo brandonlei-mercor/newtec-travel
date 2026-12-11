@@ -10,16 +10,19 @@
 export const TOUR_SLUGS = ["vietnam-classic-discovery"] as const;
 export type TourSlug = (typeof TOUR_SLUGS)[number];
 
-export type TourRegion = {
-  /** Message key under `Tours.<key>.regions`. */
+/**
+ * One chapter of the journey as the page tells it: a place, the days spent
+ * there, and the photograph that fills the screen while its days are read.
+ */
+export type TourChapter = {
+  /** Message key under `Tours.<key>.chapters`. */
   key: string;
   firstDay: number;
   lastDay: number;
   image: string;
+  /** The hotel or cruise class, for the stars beside where the nights are spent. */
   stars: number;
 };
-
-export type TourStop = { key: string; nights: number; sea?: boolean };
 
 export type Tour = {
   slug: TourSlug;
@@ -27,8 +30,8 @@ export type Tour = {
   name: string;
   /** Message namespace under `Tours`. */
   key: string;
-  /** The whole package, per person, in US dollars. */
-  priceFromUsd: number;
+  /** The whole package, per person, in US dollars. Everything is included in it. */
+  priceUsd: number;
   /*
    * The flights the package is built around. A request for this tour must name
    * exactly these, so the board can never show a tour with somebody else's dates.
@@ -40,8 +43,7 @@ export type Tour = {
   heroImage: string;
   closingImage: string;
   cabinImages: { economy: string; business: string };
-  stops: TourStop[];
-  regions: TourRegion[];
+  chapters: TourChapter[];
 };
 
 export const TOURS: Record<TourSlug, Tour> = {
@@ -49,7 +51,7 @@ export const TOURS: Record<TourSlug, Tour> = {
     slug: "vietnam-classic-discovery",
     name: "Vietnam Classic Discovery",
     key: "classicDiscovery",
-    priceFromUsd: 4200,
+    priceUsd: 4200,
     origin: "SFO",
     destination: "SGN",
     departureDate: "2027-04-01",
@@ -57,18 +59,10 @@ export const TOURS: Record<TourSlug, Tour> = {
     heroImage: "/images/travel/halong-bay-sunset.jpg",
     closingImage: "/images/travel/hoi-an-night.jpg",
     cabinImages: {
-      economy: "/images/travel/halong-bay-panorama.jpg",
-      business: "/images/travel/golden-gate-sunset.jpg"
+      economy: "/images/tours/ha-long-bay-islands.jpg",
+      business: "/images/tours/golden-gate-purple-sunset.jpg"
     },
-    stops: [
-      { key: "phuQuoc", nights: 3 },
-      { key: "hanoi", nights: 1 },
-      { key: "ninhBinh", nights: 1 },
-      { key: "haLong", nights: 1, sea: true },
-      { key: "hoiAn", nights: 4 },
-      { key: "saigon", nights: 1 }
-    ],
-    regions: [
+    chapters: [
       {
         key: "phuQuoc",
         firstDay: 1,
@@ -79,22 +73,36 @@ export const TOURS: Record<TourSlug, Tour> = {
       {
         key: "hanoi",
         firstDay: 6,
-        lastDay: 7,
+        lastDay: 6,
         image: "/images/tours/hanoi-one-pillar-pagoda.jpg",
+        stars: 4
+      },
+      {
+        key: "ninhBinh",
+        firstDay: 7,
+        lastDay: 7,
+        image: "/images/tours/ninh-binh-trang-an.jpg",
         stars: 4
       },
       {
         key: "haLong",
         firstDay: 8,
         lastDay: 9,
-        image: "/images/travel/halong-bay-panorama.jpg",
+        image: "/images/tours/ha-long-bay-from-above.jpg",
         stars: 5
       },
       {
         key: "hoiAn",
         firstDay: 10,
+        lastDay: 10,
+        image: "/images/tours/hoi-an-covered-bridge.jpg",
+        stars: 4
+      },
+      {
+        key: "daNang",
+        firstDay: 11,
         lastDay: 12,
-        image: "/images/tours/hoi-an-ancient-town.jpg",
+        image: "/images/tours/da-nang-golden-bridge.jpg",
         stars: 4
       },
       {

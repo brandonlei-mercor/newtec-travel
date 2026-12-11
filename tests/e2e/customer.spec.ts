@@ -65,14 +65,22 @@ test.describe("customer experience", () => {
       page.getByRole("heading", { level: 1, name: "Vietnam Classic Discovery" })
     ).toBeVisible();
     await expect(page.getByText("$4,200").first()).toBeVisible();
+    await expect(page.getByText("Per person, all-inclusive").first()).toBeVisible();
 
-    // A region opens into a dialog with its days, and Escape puts it away.
-    await page.getByRole("button", { name: /Hoi An/ }).click();
-    const region = page.getByRole("dialog", { name: "Hoi An and Da Nang" });
-    await expect(region).toBeVisible();
-    await expect(region.getByText("Ba Na Hills and the Golden Bridge")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(region).toBeHidden();
+    // Everything the price covers is said once, plainly, and nothing is listed as extra.
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Everything is included." })
+    ).toBeVisible();
+    await expect(page.getByText("your Vietnam visa").first()).toBeVisible();
+    await expect(page.getByText("Not included")).toHaveCount(0);
+
+    // The journey is read by scrolling: each place has its own chapter and days.
+    const daNang = page.getByRole("heading", { level: 3, name: "Da Nang" });
+    await daNang.scrollIntoViewIfNeeded();
+    await expect(daNang).toBeVisible();
+    await expect(
+      page.getByText("Ba Na Hills, the Golden Bridge and Linh Ung Pagoda")
+    ).toBeVisible();
 
     await page.getByRole("button", { name: "Request this tour" }).first().click();
     const form = page.getByRole("dialog", { name: "Request this tour" });

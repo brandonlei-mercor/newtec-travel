@@ -277,28 +277,15 @@
   "Tours": {
     "indexEyebrow": "Signature journeys",
     "indexTitle": "Vietnam, all taken care of",
-    "indexDescription": "Fixed departures from San Francisco. Flights, visa, hotels and guides, all arranged by me.",
-    "fromPerPerson": "From, per person",
-    "from": "From",
-    "perPerson": "per person",
-    "open": "See the journey",
+    "indexDescription": "Fixed departures from San Francisco with everything included: flights, hotels, transfers, meals, tours and your visa.",
     "openLabel": "See the {name} journey",
     "back": "All journeys",
     "request": "Request this tour",
-    "includedLabel": "What the price includes",
-    "routeEyebrow": "The route",
-    "routeTitle": "Six places, one easy trip",
-    "nights": "{count, plural, one {# night} other {# nights}}",
-    "onTheCruise": "On the cruise",
     "journeyEyebrow": "The journey",
-    "journeyTitle": "Tap a region to see the days",
-    "seeDays": "See the days",
-    "daysRange": "Days {first} to {last}",
+    "journeyTitle": "Fourteen days, at an easy pace",
     "dayLabel": "Day {day}",
     "stay": "Stay",
     "starsLabel": "{count} star",
-    "previous": "Previous region",
-    "next": "Next region",
     "close": "Close",
     "upgradeEyebrow": "Optional upgrade",
     "upgradeTitle": "Elevate your journey.",
@@ -306,13 +293,10 @@
     "cabinLabel": "Cabin",
     "economy": "Economy",
     "business": "Business",
-    "economyLine": "Flights and hotels included",
+    "economyLine": "Per person, all-inclusive",
     "businessTitle": "Lie-flat, both ways",
     "businessLine": "Ask me for the upgrade price",
-    "detailsEyebrow": "The details",
-    "detailsTitle": "What's included",
-    "includedTitle": "Included",
-    "notIncludedTitle": "Not included",
+    "includedTitle": "Everything is included.",
     "goodToKnowTitle": "Good to know",
     "closingTitle": "Ready when you are.",
     "form": {
@@ -344,30 +328,23 @@
     },
     "classicDiscovery": {
       "name": "Vietnam Classic Discovery",
-      "tagline": "Effortless luxury from start to finish.",
+      "tagline": "Everything included, from San Francisco and back.",
       "badge": "14 days · April 2027",
       "dates": "14 days · April 1 to 14, 2027",
-      "summary": "Phu Quoc to Ha Long Bay to Hoi An",
-      "metaDescription": "A 14-day trip through Vietnam from San Francisco: Phu Quoc, Hanoi, Ninh Binh, a Ha Long Bay cruise, Hoi An and Saigon. Flights, visa, hotels and guides included, from $4,200 per person.",
-      "included": {
-        "flights": "Flights from SFO",
-        "visa": "Visa handled",
-        "hotels": "11 nights, 4 and 5 star",
-        "guides": "Guides and entry fees",
-        "meals": "27 meals"
-      },
-      "stops": {
-        "phuQuoc": "Phu Quoc",
-        "hanoi": "Hanoi",
-        "ninhBinh": "Ninh Binh",
-        "haLong": "Ha Long Bay",
-        "hoiAn": "Hoi An",
-        "saigon": "Saigon"
-      },
-      "regions": {
+      "summary": "Everything included · Phu Quoc, Ha Long Bay, Hoi An",
+      "metaDescription": "A 14-day trip through Vietnam from San Francisco, with everything included: flights there and back, hotels, transfers, meals, guided tours and your visa. $4,200 per person.",
+      "goodToKnowList": [
+        "Business Class is the only optional extra; everything else is in the price.",
+        "Hotels may be swapped for comparable ones.",
+        "Island stops and the cruise depend on the weather.",
+        "Sending a request holds nothing yet. I confirm every detail with you first."
+      ],
+      "included": "<hl>Round-trip flights</hl> from San Francisco and <hl>every flight inside Vietnam</hl>. <hl>Eleven nights</hl> in four and five star hotels, one of them aboard a <hl>Ha Long Bay cruise</hl>. <hl>Every transfer</hl>, <hl>every meal</hl>, <hl>every guided tour and entry ticket</hl>, and <hl>your Vietnam visa</hl>.",
+      "includedCloser": "Nothing to book and nothing to add up. You simply enjoy Vietnam, beautifully and in comfort.",
+      "chapters": {
         "phuQuoc": {
           "name": "Phu Quoc",
-          "short": "Phu Quoc",
+          "mood": "Sunset towns, quiet coves and a cable car over the sea.",
           "stay": "Wyndham Garden Grandworld",
           "days": [
             {
@@ -376,41 +353,48 @@
             },
             {
               "day": "3",
-              "text": "Sunset Town and a fireworks show"
+              "text": "Sunset Town and the Symphony of the Sea show"
             },
             {
               "day": "4",
-              "text": "Vinpearl Safari and VinWonders"
+              "text": "Vinpearl Safari, VinWonders and Grand World"
             },
             {
               "day": "5",
-              "text": "Island hopping and the sea cable car"
+              "text": "Island hopping by speedboat, then the Hon Thom cable car"
             }
           ]
         },
         "hanoi": {
-          "name": "Hanoi and Ninh Binh",
-          "short": "Hanoi",
-          "stay": "May De Ville and The Reed",
+          "name": "Hanoi",
+          "mood": "A thousand years of history, at the pace of a cyclo.",
+          "stay": "May De Ville Corner Hotel",
           "days": [
             {
               "day": "6",
-              "text": "The Old Quarter by cyclo, then water puppets"
-            },
+              "text": "One Pillar Pagoda, Hoan Kiem Lake, a cyclo through the Old Quarter and the water puppets"
+            }
+          ]
+        },
+        "ninhBinh": {
+          "name": "Ninh Binh",
+          "mood": "Limestone peaks reflected in still water.",
+          "stay": "The Reed Ninh Binh",
+          "days": [
             {
               "day": "7",
-              "text": "A sampan through Trang An"
+              "text": "The ancient capital of Hoa Lu, then a sampan through Trang An"
             }
           ]
         },
         "haLong": {
           "name": "Ha Long Bay",
-          "short": "Ha Long Bay",
+          "mood": "A night on the water among two thousand islands.",
           "stay": "Ambassador Cruise",
           "days": [
             {
               "day": "8",
-              "text": "Overnight cruise, kayaks and sunset"
+              "text": "Board the cruise, kayak or swim, and dinner at sunset"
             },
             {
               "day": "9",
@@ -419,17 +403,24 @@
           ]
         },
         "hoiAn": {
-          "name": "Hoi An and Da Nang",
-          "short": "Hoi An",
+          "name": "Hoi An",
+          "mood": "Lantern light on the river, in a town that time forgot.",
           "stay": "Nesta Danang",
           "days": [
             {
               "day": "10",
-              "text": "Basket boats and river lanterns"
-            },
+              "text": "Marble Mountains, a basket boat in Cam Thanh, the Japanese Covered Bridge and a lantern boat at night"
+            }
+          ]
+        },
+        "daNang": {
+          "name": "Da Nang",
+          "mood": "Mountain air at Ba Na, then a long day on the beach.",
+          "stay": "Nesta Danang",
+          "days": [
             {
               "day": "11",
-              "text": "Ba Na Hills and the Golden Bridge"
+              "text": "Ba Na Hills, the Golden Bridge and Linh Ung Pagoda"
             },
             {
               "day": "12",
@@ -439,40 +430,28 @@
         },
         "saigon": {
           "name": "Saigon",
-          "short": "Saigon",
+          "mood": "One last evening in the city, then home.",
           "stay": "T-Ritz Saigon",
           "days": [
             {
               "day": "13",
-              "text": "Palace, cathedral and Ben Thanh Market"
+              "text": "Central Post Office, Reunification Palace and Ben Thanh Market"
             },
             {
               "day": "14",
-              "text": "A free morning, then fly home"
+              "text": "A free morning, then fly home to San Francisco"
             }
           ]
         }
-      },
-      "includedList": [
-        "Round-trip flights from San Francisco, plus 4 flights inside Vietnam",
-        "Vietnam visa paperwork",
-        "11 nights in 4 and 5 star hotels, including the Ha Long cruise",
-        "27 meals, local guides, transfers and entry fees"
-      ],
-      "notIncludedList": [
-        "Some dinners, so you can explore on your own",
-        "Tips, travel insurance and a single room supplement",
-        "The Business Class upgrade"
-      ],
-      "goodToKnowList": [
-        "Hotels may be swapped for comparable ones",
-        "Island stops and the cruise depend on the weather",
-        "Sending a request does not hold a place. I confirm the price and every detail with you first."
-      ]
+      }
     },
     "orWrite": "Or write to me at",
     "indexEmpty": "No departures are open right now. Write to me and I will tell you about the next one.",
     "closed": "This departure has closed.",
-    "closedLine": "Write to me for the next one:"
+    "closedLine": "Write to me for the next one:",
+    "allInclusive": "all-inclusive",
+    "perPersonAllInclusive": "Per person, all-inclusive",
+    "includedEyebrow": "All-inclusive",
+    "daysRange": "Days {first} to {last}"
   }
 }

@@ -4,21 +4,13 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BedDouble,
-  Compass,
-  Plane,
-  Stamp,
-  UtensilsCrossed
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { routing } from "@/i18n/routing";
 import { TransitionLink } from "@/components/shared/view-transitions";
 import { CabinToggle } from "@/components/tours/cabin-toggle";
 import { formatUsd, tourPhotoTransition, tourTitleTransition } from "@/components/tours/format";
+import { JourneyStory } from "@/components/tours/journey-story";
 import { PriceBar } from "@/components/tours/price-bar";
-import { RegionGallery } from "@/components/tours/region-gallery";
 import { RequestTourButton, TourRequestProvider } from "@/components/tours/tour-request";
 import { COMPANY } from "@/shared/company";
 import { isTourOpen, isTourSlug, TOURS, TOUR_SLUGS } from "@/shared/tours";
@@ -60,14 +52,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-const INCLUDED = [
-  { key: "flights", Icon: Plane },
-  { key: "visa", Icon: Stamp },
-  { key: "hotels", Icon: BedDouble },
-  { key: "guides", Icon: Compass },
-  { key: "meals", Icon: UtensilsCrossed }
-] as const;
-
 export default async function TourPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   if (!isTourSlug(slug)) notFound();
@@ -78,18 +62,14 @@ export default async function TourPage({ params }: { params: Params }) {
   // Past the departure the page stays up for anyone with the link, but it
   // points at the inbox instead of a form the contract would refuse.
   const open = isTourOpen(tour);
-  const details = [
-    { title: t("includedTitle"), items: t.raw(`${tour.key}.includedList`) as string[], open: true },
-    { title: t("notIncludedTitle"), items: t.raw(`${tour.key}.notIncludedList`) as string[] },
-    { title: t("goodToKnowTitle"), items: t.raw(`${tour.key}.goodToKnowList`) as string[] }
-  ];
+  const goodToKnow = t.raw(`${tour.key}.goodToKnowList`) as string[];
 
   return (
     <main id="main-content" className="bg-[var(--ivory)] text-[color:var(--ink)]">
       <TourRequestProvider slug={tour.slug}>
-        {/* One photograph, the title, the price and one action: everything
-            else waits below the fold. The photograph and the title are the
-            same elements the listing card showed, morphed into place. */}
+        {/* One photograph, the title, the price and one action. The photograph
+            and the title are the same elements the listing card showed,
+            morphed into place. */}
         <section
           className="relative isolate flex min-h-[calc(100svh-4rem-1px)] items-end overflow-hidden text-white"
           id={HERO_ID}
@@ -99,6 +79,7 @@ export default async function TourPage({ params }: { params: Params }) {
             className="tour-hero-photo -z-20 object-cover"
             fill
             priority
+            quality={90}
             sizes="100vw"
             src={tour.heroImage}
             style={{ viewTransitionName: tourPhotoTransition(tour) }}
@@ -132,18 +113,18 @@ export default async function TourPage({ params }: { params: Params }) {
                 {name}
               </h1>
               <p
-                className="tour-enter font-display mt-5 text-xl italic text-white/85 sm:text-[1.35rem]"
+                className="tour-enter font-display mt-5 text-xl italic text-white/90 sm:text-[1.4rem]"
                 style={{ "--d": "0.3s" } as CSSProperties}
               >
                 {t(`${tour.key}.tagline`)}
               </p>
             </div>
             <div className="tour-enter sm:text-right" style={{ "--d": "0.45s" } as CSSProperties}>
-              <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-white/70">
-                {t("fromPerPerson")}
+              <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-white/75">
+                {t("perPersonAllInclusive")}
               </p>
               <p className="font-display mb-6 mt-1.5 text-[3.4rem] leading-none">
-                {formatUsd(tour.priceFromUsd)}
+                {formatUsd(tour.priceUsd)}
               </p>
               {open ? (
                 <RequestTourButton className="tour-pill tour-pill-accent">
@@ -163,97 +144,61 @@ export default async function TourPage({ params }: { params: Params }) {
           <span aria-hidden="true" className="tour-scroll-cue" />
         </section>
 
-        <section
-          aria-label={t("includedLabel")}
-          className="border-b border-[var(--line)] bg-[var(--paper)]"
-        >
-          <ul className="shell grid grid-cols-2 gap-y-2 py-6 sm:grid-cols-3 lg:grid-cols-5 lg:py-2">
-            {INCLUDED.map(({ key, Icon }, index) => (
-              <li
-                className="tour-included tour-reveal flex flex-col items-center px-3 py-6 text-center"
-                key={key}
-                style={{ "--i": index } as CSSProperties}
-              >
-                <span className="tour-included-icon grid size-14 place-items-center rounded-full bg-[var(--brand-soft)] text-[color:var(--brand)]">
-                  <Icon aria-hidden="true" size={23} strokeWidth={1.7} />
-                </span>
-                <span className="mt-3.5 text-[0.92rem] font-semibold">
-                  {t(`${tour.key}.included.${key}`)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="py-24 sm:py-32">
-          <div className="shell">
-            <div className="tour-reveal text-center">
-              <p className="eyebrow">{t("routeEyebrow")}</p>
-              <h2 className="font-display mt-3 text-[clamp(2.2rem,4vw,3rem)] leading-[1.05]">
-                {t("routeTitle")}
-              </h2>
-            </div>
-            <ol className="tour-route mt-16">
-              <li aria-hidden="true" className="tour-route-track">
-                <i />
-              </li>
-              {tour.stops.map((stop) => (
-                <li className={stop.sea ? "tour-stop is-sea" : "tour-stop"} key={stop.key}>
-                  <span aria-hidden="true" className="tour-stop-dot" />
-                  <span className="font-display mt-4 block text-xl">
-                    {t(`${tour.key}.stops.${stop.key}`)}
-                  </span>
-                  <span className="mt-1 block text-[0.8rem] text-[color:var(--ink-soft)]">
-                    {stop.sea ? t("onTheCruise") : t("nights", { count: stop.nights })}
-                  </span>
-                </li>
-              ))}
-            </ol>
+        {/* What the price covers, said as one sentence rather than a grid of
+            icons: each thing included is lit as it scrolls into view. */}
+        <section className="tour-included-band">
+          <div className="shell max-w-4xl py-24 text-center sm:py-32">
+            <p className="eyebrow tour-reveal">{t("includedEyebrow")}</p>
+            <h2 className="tour-reveal font-display mt-4 text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.04]">
+              {t("includedTitle")}
+            </h2>
+            <p className="tour-reveal font-display mt-10 text-[clamp(1.35rem,2.3vw,1.9rem)] leading-[1.6] text-[color:var(--ink)]">
+              {t.rich(`${tour.key}.included`, {
+                hl: (chunks) => <span className="tour-hl">{chunks}</span>
+              })}
+            </p>
+            <p className="tour-reveal mx-auto mt-10 max-w-2xl text-lg leading-8 text-[color:var(--ink-soft)]">
+              {t(`${tour.key}.includedCloser`)}
+            </p>
           </div>
         </section>
 
         <section className="pb-24 sm:pb-32">
           <div className="shell">
-            <div className="tour-reveal text-center">
+            <div className="tour-reveal mb-14 text-center sm:mb-20">
               <p className="eyebrow">{t("journeyEyebrow")}</p>
               <h2 className="font-display mt-3 text-[clamp(2.2rem,4vw,3rem)] leading-[1.05]">
                 {t("journeyTitle")}
               </h2>
             </div>
-            <RegionGallery tour={tour} />
+            <JourneyStory tour={tour} />
           </div>
         </section>
 
         <CabinToggle tour={tour} />
 
-        <section className="py-24 sm:py-32">
-          <div className="shell max-w-3xl">
-            <div className="tour-reveal mb-10 text-center">
-              <p className="eyebrow">{t("detailsEyebrow")}</p>
-              <h2 className="font-display mt-3 text-[clamp(2.2rem,4vw,3rem)] leading-[1.05]">
-                {t("detailsTitle")}
-              </h2>
-            </div>
-            {details.map((group, index) => (
-              <details className="tour-details tour-reveal" key={group.title} open={group.open}>
-                <summary>
-                  <span className="font-display text-2xl">{group.title}</span>
-                  <span aria-hidden="true" className="tour-plus" />
-                </summary>
-                <ul className={index === 0 ? "tour-list is-included" : "tour-list"}>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
-            ))}
+        <section className="py-20 sm:py-24">
+          <div className="shell max-w-2xl text-center">
+            <p className="eyebrow tour-reveal">{t("goodToKnowTitle")}</p>
+            <ul className="tour-reveal mt-6 grid gap-3 leading-7 text-[color:var(--ink-soft)]">
+              {goodToKnow.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="relative isolate grid min-h-[32rem] place-items-center overflow-hidden text-center text-white">
-          <Image alt="" className="-z-20 object-cover" fill sizes="100vw" src={tour.closingImage} />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgb(9_23_43/55%)]" />
-          <div className="tour-reveal px-6 py-20">
+        <section className="tour-closing relative isolate grid min-h-[34rem] place-items-center overflow-hidden text-center text-white">
+          <Image
+            alt=""
+            className="-z-20 object-cover"
+            fill
+            quality={90}
+            sizes="100vw"
+            src={tour.closingImage}
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgb(9_23_43/50%)]" />
+          <div className="tour-reveal px-6 py-24">
             <h2 className="font-display mb-8 text-[clamp(2.4rem,4.6vw,3.4rem)]">
               {t("closingTitle")}
             </h2>
@@ -265,7 +210,7 @@ export default async function TourPage({ params }: { params: Params }) {
             ) : (
               <p className="font-display text-xl">{t("closed")}</p>
             )}
-            <p className="mt-6 text-sm text-white/80">
+            <p className="mt-6 text-sm text-white/85">
               {open ? t("orWrite") : t("closedLine")}{" "}
               <a className="break-all font-semibold text-white" href={COMPANY.email.href}>
                 {COMPANY.email.address}

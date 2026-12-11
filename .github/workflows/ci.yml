@@ -68,6 +68,12 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # The request page needs a flight provider to exist, and the provider needs
+      # a token. This one is not a credential, the same placeholder tests/setup.ts
+      # uses: the suite seeds the offer cache, so no search reaches Duffel, and
+      # one that did would be refused there rather than answered with a price.
+      DUFFEL_ACCESS_TOKEN: duffel_test_placeholder
     steps:
       - uses: actions/checkout@v6
         with:

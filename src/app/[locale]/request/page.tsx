@@ -5,7 +5,7 @@ import type { FlightSelection } from "@/components/customer/types";
 import { redirect } from "@/i18n/navigation";
 import { findSelectedOffer } from "@/modules/search/service";
 import { getDatabase } from "@/server/db";
-import { createFlightSearchProvider } from "@/server/integrations";
+import { getFlightSearchProvider } from "@/server/integrations";
 import { encodeOfferSummary } from "@/shared/offer-summary";
 import {
   SEARCH_CABINS,
@@ -17,8 +17,6 @@ import {
   type SearchTripType
 } from "@/shared/contracts/search";
 import { ISO_DATE, first, parseCount, type SearchParams } from "@/shared/search-params";
-
-const flightSearch = createFlightSearchProvider();
 
 const ORIGINS = new Set<SearchOrigin>(SEARCH_ORIGINS);
 const DESTINATIONS = new Set<SearchDestination>(SEARCH_DESTINATIONS);
@@ -98,7 +96,7 @@ export default async function RequestPage({
   }
 
   const offer = await findSelectedOffer(
-    { db: getDatabase(), flightSearch },
+    { db: getDatabase(), flightSearch: getFlightSearchProvider() },
     selected.query,
     selected.offerRef
   );

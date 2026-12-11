@@ -77,6 +77,11 @@ test.describe("customer experience", () => {
     await fillContactStep(page, "Sticky");
     await page.getByRole("button", { name: "Continue" }).click();
 
+    // The names step asks who flies, so the flight they are flying stays put.
+    await expect(page.getByRole("group", { name: "Who is traveling?" })).toBeVisible();
+    await expect(flightCard).toContainText("Total for 2 travelers");
+    await skipTravelerNames(page);
+
     await expect(page.getByRole("group", { name: "Review your request" })).toBeVisible();
     // Still there on the last step: this is what is being sent.
     await expect(flightCard).toBeVisible();
@@ -171,14 +176,24 @@ test.describe("customer experience", () => {
     await expect(card).toContainText("E2E Boardlist");
     await expect(card).toContainText("(415) 555-0142");
     // Whoever calls back needs the flight, not just the customer.
-    await expect(card).toContainText("SFO-SGN round trip");
+    const trip = new URLSearchParams(seeded.search);
+    await expect(card).toContainText("SFO to SGN");
+    await expect(card).toContainText(`${trip.get("departureDate")} to ${trip.get("returnDate")}`);
 
     // A new request starts in New, and the move survives a reload.
     const newColumn = page.getByRole("region", { name: "New" });
     const processingColumn = page.getByRole("region", { name: "Processing" });
     await expect(newColumn).toContainText(reference);
+    const saved = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        /^\/api\/v1\/admin\/inquiries\/[^/]+\/status$/.test(new URL(response.url()).pathname)
+    );
     await card.getByRole("combobox").selectOption("PROCESSING");
     await expect(processingColumn).toContainText(reference);
+    // The card moves before the server answers, so a reload straight away can
+    // race the save and read the old column. Reload once the server has said yes.
+    expect((await saved).ok()).toBe(true);
 
     await page.reload();
     await expect(processingColumn).toContainText(reference);
@@ -284,12 +299,22 @@ async function fillContactStep(page: Page, familyName: string) {
 }
 
 /**
+ * Passes the passport-names step without naming anyone. Every name there is
+ * optional: it lets the agency hold a fare early, and a request goes without it.
+ */
+async function skipTravelerNames(page: Page) {
+  await expect(page.getByRole("group", { name: "Who is traveling?" })).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+}
+
+/**
  * Sends one complete request so a downstream surface has a row to show, and
  * returns the reference the confirmation names.
  */
 async function submitCheckout(page: Page, familyName: string): Promise<string> {
   await fillContactStep(page, familyName);
   await page.getByRole("button", { name: "Continue" }).click();
+  await skipTravelerNames(page);
 
   await page
     .getByLabel(

@@ -16,6 +16,7 @@ import {
   varchar
 } from "drizzle-orm/pg-core";
 import { INQUIRY_STATUSES, PASSENGER_TYPES } from "@/shared/contracts/inquiry";
+import { TOUR_SLUGS } from "@/shared/tours";
 
 const id = () => uuid("id").primaryKey().defaultRandom();
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -75,6 +76,12 @@ export const inquiries = pgTable(
      * Null on a request that did not start from a search result.
      */
     selectedOffer: text("selected_offer"),
+    /*
+     * The packaged tour the request is for, by slug. Null on an ordinary flight
+     * request. A plain string with a closed-set check rather than an enum, so
+     * adding a tour is a one-line constraint change rather than an enum migration.
+     */
+    tour: varchar("tour", { length: 64 }),
     specialAssistance: text("special_assistance"),
     customerNotes: text("customer_notes"),
     visaInterest: boolean("visa_interest").notNull().default(false),
@@ -130,6 +137,10 @@ export const inquiries = pgTable(
     check(
       "inquiries_phone_single_line",
       sql`position(chr(10) in ${table.phone}) = 0 and position(chr(13) in ${table.phone}) = 0`
+    ),
+    check(
+      "inquiries_tour_known",
+      sql`${table.tour} is null or ${table.tour} in (${sql.raw(TOUR_SLUGS.map((slug) => `'${slug}'`).join(", "))})`
     ),
     check(
       "inquiries_contacted_at_matches_status",

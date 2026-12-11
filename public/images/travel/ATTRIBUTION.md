@@ -7,3 +7,11 @@
 - `phu-quoc-bai-kem.jpg` — “Jw-marriott-phu-quoc-bai-kem” by Vivu Vietnam, licensed under CC BY-SA 4.0 (<https://creativecommons.org/licenses/by-sa/4.0>). Source: <https://commons.wikimedia.org/wiki/File:Jw-marriott-phu-quoc-bai-kem.jpg>. Resized to 2400px wide and recompressed; this adapted copy is likewise offered under CC BY-SA 4.0.
 
 The local copies are resized and recompressed for web delivery. No logos or text were added to the photographs.
+
+## Tour photography supplied by the agency
+
+These three sit in `public/images/tours/` and come from the agency's own "Vietnam Classic Discovery" tour brochure. They are used with the agency's permission; the agency is responsible for confirming it holds the rights to each one before they are published.
+
+- `hanoi-one-pillar-pagoda.jpg` — One Pillar Pagoda, Hanoi
+- `hoi-an-ancient-town.jpg` — Hoi An Ancient Town
+- `saigon-central-post-office.jpg` — Central Post Office, Ho Chi Minh City

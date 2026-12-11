@@ -13,6 +13,24 @@ const credits = [
     creator: "Stephen Obermeier",
     license: "Public domain",
     href: "https://commons.wikimedia.org/wiki/File:Halongbay_panorama.jpg"
+  },
+  {
+    title: "Jw-marriott-phu-quoc-bai-kem",
+    creator: "Vivu Vietnam",
+    license: "CC BY-SA 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Jw-marriott-phu-quoc-bai-kem.jpg"
+  },
+  {
+    title: "Hoi An by night",
+    creator: "Andre Hospers",
+    license: "CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Hoi_An_by_night.jpg"
+  },
+  {
+    title: "Golden Gate Bridge at sunset 1",
+    creator: "Brocken Inaglory",
+    license: "CC BY-SA 3.0",
+    href: "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg"
   }
 ] as const;
 

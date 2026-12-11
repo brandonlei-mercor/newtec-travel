@@ -4,11 +4,20 @@ import { Link } from "@/i18n/navigation";
 import { COMPANY } from "@/shared/company";
 import { FlightSearchBar } from "@/components/customer/flight-search-bar";
 import { MoreOptionsNotice } from "@/components/customer/more-options-notice";
+import { TourCard } from "@/components/tours/tour-card";
+import { openTours } from "@/shared/tours";
+
+/*
+ * Rebuilt hourly so a tour drops off the page once its departure has closed,
+ * rather than staying listed until the next deploy.
+ */
+export const revalidate = 3600;
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Home");
+  const tours = openTours();
 
   return (
     <main id="main-content" className="bg-[var(--paper)] text-[color:var(--ink)]">
@@ -57,6 +66,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             fold instead of falling a scroll below it. */}
         <MoreOptionsNotice />
       </section>
+
+      {/* The packaged tours, one photograph each, straight after the search:
+          the flights are the everyday business and the tours are the showcase. */}
+      {tours.length > 0 ? (
+        <section className="bg-[var(--paper)]">
+          <div className="shell py-16 sm:py-20">
+            <p className="eyebrow">{t("tourEyebrow")}</p>
+            <div className="mt-6 grid gap-8">
+              {tours.map((tour) => (
+                <TourCard key={tour.slug} tour={tour} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-b border-[var(--line)] bg-[var(--sand-soft)]">
         <div className="shell grid gap-10 py-16 sm:py-20 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16">

@@ -195,6 +195,739 @@
   }
 }
 
+/*
+ * Tours. The packaged-tour pages are the one place the site sells with motion:
+ * a card that grows into the page, regions that open out of their photographs,
+ * and sections that rise in as they scroll into view. Every effect is an
+ * enhancement: without view transitions, scroll timelines or @starting-style
+ * the page is simply static, and a reader who asks for less motion gets none.
+ */
+:root {
+  --tour-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tour-gold: #e3c27a;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.8s;
+  animation-timing-function: var(--tour-ease);
+}
+
+@keyframes tour-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tour-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07) translate(-1%, -1%);
+  }
+}
+
+@keyframes tour-cue {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+@keyframes tour-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tour-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tour-pop {
+  from {
+    transform: scale(1.5);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@layer components {
+  .tour-glass {
+    border: 1px solid rgb(255 255 255 / 30%);
+    background: rgb(255 255 255 / 14%);
+    backdrop-filter: blur(10px);
+    transition: background-color 300ms ease;
+  }
+  .tour-glass:hover {
+    background: rgb(255 255 255 / 26%);
+  }
+
+  .tour-pill {
+    display: inline-flex;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 999px;
+    padding: 0 26px;
+    font-size: 0.92rem;
+    font-weight: 620;
+    cursor: pointer;
+    transition:
+      transform 400ms var(--tour-ease),
+      box-shadow 400ms var(--tour-ease),
+      background-color 300ms ease;
+  }
+  .tour-pill:hover {
+    transform: translateY(-2px);
+  }
+  .tour-pill:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .tour-pill:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+  }
+  .tour-pill-accent {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgb(216 27 96 / 30%);
+  }
+  .tour-pill-accent:hover {
+    background: var(--accent-dark);
+    box-shadow: 0 16px 40px rgb(216 27 96 / 38%);
+  }
+  .tour-pill-light {
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tour-pill .tour-arrow {
+    transition: transform 400ms var(--tour-ease);
+  }
+  .tour-pill:hover .tour-arrow {
+    transform: translateX(4px);
+  }
+  .tour-pill.is-loading span {
+    opacity: 0.7;
+  }
+
+  .tour-round {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease;
+  }
+  .tour-round:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .tour-round:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  /* The listing card: lifts, and its photograph slowly closes in, on hover. */
+  .tour-card {
+    transition:
+      transform 600ms var(--tour-ease),
+      box-shadow 600ms var(--tour-ease);
+  }
+  .tour-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 40px 100px rgb(16 35 63 / 26%);
+  }
+  .tour-card-photo {
+    transition: transform 1.4s var(--tour-ease);
+  }
+  .tour-card:hover .tour-card-photo {
+    transform: scale(1.05);
+  }
+  .tour-card-go {
+    transition:
+      transform 500ms var(--tour-ease),
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+  .tour-card:hover .tour-card-go {
+    transform: translateX(6px);
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .tour-enter {
+    animation: tour-rise 1s var(--tour-ease) both;
+    animation-delay: var(--d, 0s);
+  }
+  .tour-hero-photo {
+    animation: tour-drift 24s ease-in-out infinite alternate;
+  }
+  .tour-scroll-cue {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgb(255 255 255 / 55%);
+    border-radius: 99px;
+    transform: translateX(-50%);
+  }
+  .tour-scroll-cue::after {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    border-radius: 4px;
+    background: #ffffff;
+    content: "";
+    animation: tour-cue 1.8s var(--tour-ease) infinite;
+  }
+
+  .tour-included-icon {
+    transition:
+      transform 500ms var(--tour-ease),
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+  .tour-included:hover .tour-included-icon {
+    transform: translateY(-4px) rotate(-6deg);
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  /* The route: six stops on a line that draws itself as it scrolls in. */
+  .tour-route {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    view-timeline-name: --tour-route;
+  }
+  .tour-route-track {
+    display: none;
+  }
+  .tour-stop {
+    text-align: center;
+  }
+  .tour-stop-dot {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+    border: 2px solid var(--brand);
+    border-radius: 99px;
+    background: #ffffff;
+  }
+  .tour-stop-dot::after {
+    position: absolute;
+    inset: 4px;
+    border-radius: 99px;
+    background: var(--brand);
+    content: "";
+  }
+  .tour-stop.is-sea .tour-stop-dot {
+    border-color: var(--accent);
+  }
+  .tour-stop.is-sea .tour-stop-dot::after {
+    background: var(--accent);
+  }
+  @media (min-width: 768px) {
+    .tour-route {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .tour-route-track {
+      position: absolute;
+      top: 11px;
+      right: 8.33%;
+      left: 8.33%;
+      display: block;
+      height: 2px;
+      overflow: hidden;
+      background: var(--line);
+    }
+    .tour-route-track i {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      transform-origin: left;
+    }
+  }
+
+  /* The regions: the one under the pointer widens, its photograph closes in. */
+  .tour-gallery {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+  }
+  .tour-region {
+    position: relative;
+    isolation: isolate;
+    flex: 0 0 72%;
+    height: 26rem;
+    overflow: hidden;
+    border-radius: 22px;
+    color: #ffffff;
+    cursor: pointer;
+    scroll-snap-align: start;
+    text-align: left;
+    transition: flex 800ms var(--tour-ease);
+  }
+  .tour-region::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent 40%, rgb(9 23 43 / 80%));
+    content: "";
+  }
+  .tour-region-photo {
+    z-index: -2;
+    transition: transform 1.2s var(--tour-ease);
+  }
+  .tour-region:hover .tour-region-photo {
+    transform: scale(1.06);
+  }
+  .tour-region-text {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+  }
+  @media (min-width: 1024px) {
+    .tour-gallery {
+      height: 32rem;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+    .tour-region {
+      flex: 1 1 0;
+      min-width: 0;
+      height: auto;
+    }
+    .tour-gallery:hover .tour-region {
+      flex-grow: 0.8;
+    }
+    .tour-gallery .tour-region:hover,
+    .tour-gallery .tour-region:focus-visible {
+      flex-grow: 2.3;
+    }
+    .tour-region-text .font-display {
+      white-space: nowrap;
+    }
+    .tour-region-more {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 500ms var(--tour-ease),
+        transform 500ms var(--tour-ease);
+    }
+    .tour-region:hover .tour-region-more,
+    .tour-region:focus-visible .tour-region-more {
+      opacity: 1;
+      transform: none;
+      transition-delay: 200ms;
+    }
+  }
+
+  .tour-region-dialog {
+    width: min(980px, calc(100% - 32px));
+    max-width: none;
+    height: min(600px, calc(100dvh - 64px));
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 26px;
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 40px 120px rgb(0 0 0 / 35%);
+  }
+  .tour-region-dialog::backdrop {
+    background: rgb(9 23 43 / 55%);
+    backdrop-filter: blur(6px);
+  }
+  .tour-region-dialog[open] .tour-day {
+    animation: tour-rise 700ms var(--tour-ease) both;
+    animation-delay: calc(250ms + var(--i, 0) * 80ms);
+  }
+
+  /* Economy or Business: a sliding pill and two crossfading photographs. */
+  .tour-cabin-photo {
+    transition:
+      opacity 1.2s var(--tour-ease),
+      transform 6s var(--tour-ease);
+  }
+  .tour-cabin-photo.is-off {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  .tour-segment {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 12%);
+    backdrop-filter: blur(10px);
+  }
+  .tour-segment-pill {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    height: calc(100% - 10px);
+    border-radius: 999px;
+    background: #ffffff;
+    transition:
+      transform 600ms var(--tour-ease),
+      background-color 400ms ease;
+  }
+  .tour-segment.is-second .tour-segment-pill {
+    transform: translateX(100%);
+    background: var(--tour-gold);
+  }
+  .tour-segment > button {
+    position: relative;
+    height: 46px;
+    padding: 0 30px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 400ms ease;
+  }
+  .tour-segment > button[aria-pressed="true"] {
+    color: var(--ink);
+  }
+  .tour-swap {
+    position: absolute;
+    inset: 0;
+    transition:
+      opacity 600ms var(--tour-ease),
+      transform 600ms var(--tour-ease),
+      visibility 600ms;
+  }
+  .tour-swap.is-off {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  /* The same segmented control on white, for the request form's channel choice. */
+  .tour-segment-light {
+    display: grid;
+    border-color: var(--line);
+    background: var(--ivory);
+    backdrop-filter: none;
+  }
+  .tour-segment-light label {
+    display: block;
+    cursor: pointer;
+  }
+  .tour-segment-light span {
+    display: block;
+    border-radius: 999px;
+    padding: 10px 0;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: center;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      box-shadow 300ms ease;
+  }
+  .tour-segment-light input:checked + span {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgb(16 35 63 / 10%);
+  }
+  .tour-segment-light input:focus-visible + span {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  /* The details: native disclosure, with the opening animated where it can be. */
+  .tour-details {
+    border-top: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+  }
+  .tour-details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .tour-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .tour-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .tour-details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 600ms var(--tour-ease),
+      content-visibility 600ms allow-discrete;
+  }
+  .tour-details[open]::details-content {
+    height: auto;
+  }
+  .tour-plus {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    transition:
+      transform 500ms var(--tour-ease),
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+  .tour-plus::before,
+  .tour-plus::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: currentColor;
+    content: "";
+    translate: -50% -50%;
+  }
+  .tour-plus::after {
+    transform: rotate(90deg);
+    transition: transform 500ms var(--tour-ease);
+  }
+  .tour-details[open] .tour-plus {
+    transform: rotate(180deg);
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .tour-details[open] .tour-plus::after {
+    transform: rotate(0deg);
+  }
+  .tour-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0 4px 28px;
+    color: #34465f;
+    list-style: none;
+  }
+  .tour-list li::before {
+    margin-right: 12px;
+    color: var(--ink-soft);
+    content: "·";
+    font-weight: 700;
+  }
+  .tour-list.is-included li::before {
+    color: var(--success);
+    content: "✓";
+  }
+
+  /* The price bar: rises in once the hero has gone. */
+  .tour-bar {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    z-index: 30;
+    display: flex;
+    width: min(760px, calc(100% - 24px));
+    align-items: center;
+    gap: 18px;
+    padding: 8px 8px 8px 24px;
+    border-radius: 999px;
+    background: rgb(16 35 63 / 92%);
+    color: #ffffff;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+    transform: translate(-50%, 140%);
+    transition: transform 700ms var(--tour-ease);
+  }
+  .tour-bar.is-visible {
+    transform: translate(-50%, 0);
+  }
+
+  /* The request form: a sheet that slides in from the right. */
+  .tour-sheet {
+    position: fixed;
+    inset: 12px 12px 12px auto;
+    width: min(480px, calc(100% - 24px));
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 26px;
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 30px 100px rgb(0 0 0 / 30%);
+    transform: translateX(calc(100% + 24px));
+    transition:
+      transform 650ms var(--tour-ease),
+      overlay 650ms allow-discrete,
+      display 650ms allow-discrete;
+  }
+  .tour-sheet[open] {
+    transform: none;
+  }
+  .tour-sheet::backdrop {
+    background: rgb(9 23 43 / 0%);
+    transition:
+      background-color 500ms ease,
+      overlay 500ms allow-discrete,
+      display 500ms allow-discrete;
+  }
+  .tour-sheet[open]::backdrop {
+    background: rgb(9 23 43 / 55%);
+  }
+  @starting-style {
+    .tour-sheet[open] {
+      transform: translateX(calc(100% + 24px));
+    }
+    .tour-sheet[open]::backdrop {
+      background: rgb(9 23 43 / 0%);
+    }
+  }
+  .tour-switch {
+    position: relative;
+    width: 50px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 99px;
+    background: #cfd8e5;
+    cursor: pointer;
+    transition: background-color 400ms var(--tour-ease);
+  }
+  .tour-switch::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 99px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+    content: "";
+    transition: transform 400ms var(--tour-ease);
+  }
+  .tour-switch[aria-checked="true"] {
+    background: var(--tour-gold);
+  }
+  .tour-switch[aria-checked="true"]::after {
+    transform: translateX(20px);
+  }
+  .tour-check {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--brand);
+  }
+  .tour-count {
+    animation: tour-pop 300ms ease-out;
+  }
+  .tour-tick {
+    stroke: var(--success);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4;
+  }
+  .tour-tick circle {
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    animation: tour-draw 900ms var(--tour-ease) forwards;
+  }
+  .tour-tick path {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: tour-draw 600ms var(--tour-ease) 700ms forwards;
+  }
+}
+
+/*
+ * Sections rise in as they scroll into view, and the route draws itself, on
+ * the browser's own scroll timeline. Where that is missing, or the reader asks
+ * for less motion, everything is simply there.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tour-reveal {
+      animation: tour-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .tour-route-track i {
+      animation: tour-line linear both;
+      animation-timeline: --tour-route;
+      animation-range: entry 40% cover 50%;
+    }
+    .tour-stop {
+      animation: tour-rise linear both;
+      animation-timeline: --tour-route;
+    }
+    .tour-stop:nth-child(2) {
+      animation-range: entry 40% cover 32%;
+    }
+    .tour-stop:nth-child(3) {
+      animation-range: entry 55% cover 35%;
+    }
+    .tour-stop:nth-child(4) {
+      animation-range: entry 70% cover 38%;
+    }
+    .tour-stop:nth-child(5) {
+      animation-range: entry 85% cover 41%;
+    }
+    .tour-stop:nth-child(6) {
+      animation-range: entry 100% cover 44%;
+    }
+    .tour-stop:nth-child(7) {
+      animation-range: cover 10% cover 47%;
+    }
+  }
+}
+
 @media (max-width: 640px) {
   .shell {
     width: min(100% - 28px, 1180px);

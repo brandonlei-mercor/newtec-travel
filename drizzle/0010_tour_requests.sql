@@ -1,0 +1,2 @@
+ALTER TABLE "inquiries" ADD COLUMN "tour" varchar(64);--> statement-breakpoint
+ALTER TABLE "inquiries" ADD CONSTRAINT "inquiries_tour_known" CHECK ("inquiries"."tour" is null or "inquiries"."tour" in ('vietnam-classic-discovery'));

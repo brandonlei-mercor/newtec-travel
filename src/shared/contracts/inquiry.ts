@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TOURS, TOUR_SLUGS } from "@/shared/tours";
 import { searchOriginSchema, searchTripTypeSchema } from "./search";
 
 export const CONTACT_METHODS = ["EMAIL", "PHONE"] as const;
@@ -119,6 +120,13 @@ export const inquiryInputSchema = z
       )
       .refine((value) => value.length > 0, { message: "INQUIRY_SELECTED_OFFER_EMPTY" })
       .optional(),
+    /*
+     * Set when the request is for one of the agency's packaged tours rather
+     * than a flight the customer searched for. The refinement below holds the
+     * trip fields to the tour's own flights, so the board can never show a tour
+     * with somebody else's dates on it.
+     */
+    tour: z.enum(TOUR_SLUGS).optional(),
     specialAssistance: z.string().trim().max(2_000).optional(),
     notes: z.string().trim().max(4_000).optional(),
     visaInterest: z.boolean(),
@@ -165,6 +173,22 @@ export const inquiryInputSchema = z
         path: ["passengers"],
         message: "INQUIRY_PASSENGERS_EXCEED_PARTY"
       });
+    }
+    if (value.tour !== undefined) {
+      const tour = TOURS[value.tour];
+      if (
+        value.origin !== tour.origin ||
+        value.destination !== tour.destination ||
+        value.tripType !== "ROUND_TRIP" ||
+        value.departureDate !== tour.departureDate ||
+        value.returnDate !== tour.returnDate
+      ) {
+        context.addIssue({
+          code: "custom",
+          path: ["tour"],
+          message: "INQUIRY_TOUR_TRIP_MISMATCH"
+        });
+      }
     }
     /*
      * A one-way request must carry no return date, and a round trip must carry

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
@@ -14,6 +13,7 @@ import { PriceBar } from "@/components/tours/price-bar";
 import { RequestTourButton, TourRequestProvider } from "@/components/tours/tour-request";
 import { COMPANY } from "@/shared/company";
 import { isTourOpen, isTourSlug, TOURS, TOUR_SLUGS } from "@/shared/tours";
+import { TourPhoto } from "@/components/tours/tour-photo";
 
 const HERO_ID = "tour-hero";
 
@@ -74,12 +74,9 @@ export default async function TourPage({ params }: { params: Params }) {
           className="relative isolate flex min-h-[calc(100svh-4rem-1px)] items-end overflow-hidden bg-[var(--tour-night)] text-white"
           id={HERO_ID}
         >
-          <Image
-            alt=""
-            className="tour-hero-photo -z-20 object-cover"
-            fill
+          <TourPhoto
+            className="tour-hero-photo -z-20"
             priority
-            quality={90}
             sizes="100vw"
             src={tour.heroImage}
             style={{ viewTransitionName: tourPhotoTransition(tour) }}
@@ -190,14 +187,7 @@ export default async function TourPage({ params }: { params: Params }) {
         </section>
 
         <section className="tour-closing relative isolate grid min-h-[34rem] place-items-center overflow-hidden bg-[var(--tour-night)] text-center text-white">
-          <Image
-            alt=""
-            className="-z-20 object-cover"
-            fill
-            quality={90}
-            sizes="100vw"
-            src={tour.closingImage}
-          />
+          <TourPhoto className="-z-20" sizes="100vw" src={tour.closingImage} />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgb(9_23_43/50%)]" />
           <div className="tour-reveal px-6 py-24">
             <h2 className="font-display mb-10 text-[clamp(2.6rem,5vw,4rem)] leading-[1.02]">

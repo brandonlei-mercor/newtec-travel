@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { TransitionLink } from "@/components/shared/view-transitions";
 import { formatUsd, tourPhotoTransition, tourTitleTransition } from "@/components/tours/format";
 import type { Tour } from "@/shared/tours";
+import { TourPhoto } from "@/components/tours/tour-photo";
 
 /**
  * The one large photograph a tour is sold on. Clicking it grows the photograph
@@ -19,12 +19,9 @@ export async function TourCard({ tour, priority = false }: { tour: Tour; priorit
       className="tour-card group relative isolate block h-[26rem] overflow-hidden rounded-[28px] bg-[var(--tour-night)] text-white no-underline shadow-[0_30px_80px_rgb(16_35_63/18%)] sm:h-[34rem]"
       href={`/tours/${tour.slug}`}
     >
-      <Image
-        alt=""
-        className="tour-card-photo -z-20 object-cover"
-        fill
+      <TourPhoto
+        className="tour-card-photo -z-20"
         priority={priority}
-        quality={90}
         sizes="(min-width: 1220px) 1180px, 100vw"
         src={tour.heroImage}
         style={{ viewTransitionName: tourPhotoTransition(tour) }}

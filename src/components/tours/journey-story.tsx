@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import type { Tour } from "@/shared/tours";
+import { TourPhoto } from "@/components/tours/tour-photo";
 
 type DayLine = { day: string; text: string };
 
@@ -65,14 +65,7 @@ export function JourneyStory({ tour }: { tour: Tour }) {
           <Fragment key={chapter.key}>
             <article className="tour-scene" style={{ zIndex: index + 1 }}>
               <div className="tour-scene-photo">
-                <Image
-                  alt=""
-                  className="object-cover"
-                  fill
-                  quality={90}
-                  sizes="100vw"
-                  src={chapter.image}
-                />
+                <TourPhoto sizes="100vw" src={chapter.image} />
               </div>
               <div aria-hidden="true" className="tour-scene-shade" />
               <div className="tour-scene-body">

@@ -26,6 +26,7 @@
     "db:studio": "drizzle-kit studio",
     "brand:lockup": "tsx scripts/render-brand-lockup.ts",
     "brand:airlines": "tsx scripts/render-airline-marks.ts",
+    "tours:photos": "tsx scripts/render-tour-photos.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings=0",

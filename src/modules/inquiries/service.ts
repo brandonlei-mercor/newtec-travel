@@ -100,6 +100,7 @@ export async function createInquiry(
         preferredContactMethod: input.contact.preferredContactMethod,
         preferredLocale: input.contact.preferredLanguage,
         ...(input.selectedOffer ? { selectedOffer: input.selectedOffer } : {}),
+        ...(input.tour ? { tour: input.tour } : {}),
         ...(input.specialAssistance ? { specialAssistance: input.specialAssistance } : {}),
         ...(input.notes ? { customerNotes: input.notes } : {}),
         visaInterest: input.visaInterest,

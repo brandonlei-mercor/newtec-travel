@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/shared/site-header";
 import { SiteFooter } from "@/components/shared/site-footer";
+import { ViewTransitionResolver } from "@/components/shared/view-transitions";
 import { COMPANY } from "@/shared/company";
 import { SOCIAL_PREVIEW_IMAGE } from "@/shared/social-preview";
 
@@ -108,6 +109,7 @@ export default async function LocaleLayout({
             labels={{
               home: nav("home"),
               flights: nav("flights"),
+              tours: nav("tours"),
               searchCta: nav("searchCta"),
               reviews: nav("reviews"),
               language: nav("language"),
@@ -115,6 +117,7 @@ export default async function LocaleLayout({
             }}
           />
           {children}
+          <ViewTransitionResolver />
           <SiteFooter
             labels={{
               specialistLine: footer("specialistLine"),

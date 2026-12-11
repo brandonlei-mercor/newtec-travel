@@ -75,6 +75,7 @@ const inquiry: InquiryWithPassengers = {
       }
     ]
   }),
+  tour: null,
   specialAssistance: null,
   customerNotes: "Prefers a morning departure",
   visaInterest: true,
@@ -134,6 +135,39 @@ describe("customer welcome email", () => {
     // The cabin opens that block, so it does not also get a row of its own.
     expect(message.text).toContain("Economy");
     expect(message.text).not.toContain("Cabin:");
+  });
+
+  it("files a tour request under the tour's name", () => {
+    const message = composeInquiryWelcome(
+      {
+        ...inquiry,
+        preferredLocale: "en",
+        selectedOffer: null,
+        tour: "vietnam-classic-discovery",
+        departureDate: "2027-04-01",
+        returnDate: "2027-04-14",
+        dateFlexibility: "EXACT",
+        cabin: "BUSINESS"
+      },
+      AGENCY
+    );
+    expect(message.subject).toBe("Your request TV-8K3QZP — Vietnam Classic Discovery");
+    expect(message.text).toContain("Tour: Vietnam Classic Discovery");
+    expect(message.text).toContain("your request for Vietnam Classic Discovery");
+    expect(message.text).not.toContain("checking the fare and the seats");
+    expect(message.text).toContain("April 1, 2027 – April 14, 2027");
+    expect(message.text).toContain("Cabin: Business");
+  });
+
+  it("names nothing it does not recognise as a tour", () => {
+    // The column check keeps unknown slugs out; if one ever got in, the email
+    // falls back to the route rather than printing whatever the row held.
+    const message = composeInquiryWelcome(
+      { ...inquiry, preferredLocale: "en", tour: "not-a-tour" },
+      AGENCY
+    );
+    expect(message.subject).toContain("SFO → Ho Chi Minh City (SGN)");
+    expect(message.text).not.toContain("Tour:");
   });
 
   it("keeps the cabin as its own row when no flight was picked", () => {

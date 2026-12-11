@@ -13,6 +13,66 @@ const credits = [
     creator: "Stephen Obermeier",
     license: "Public domain",
     href: "https://commons.wikimedia.org/wiki/File:Halongbay_panorama.jpg"
+  },
+  {
+    title: "Jw-marriott-phu-quoc-bai-kem",
+    creator: "Vivu Vietnam",
+    license: "CC BY-SA 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Jw-marriott-phu-quoc-bai-kem.jpg"
+  },
+  {
+    title: "Hoi An by night",
+    creator: "Andre Hospers",
+    license: "CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Hoi_An_by_night.jpg"
+  },
+  {
+    title: "One Pillar Pagoda in Hanoi, Vietnam",
+    creator: "katiebordner",
+    license: "CC BY 2.0",
+    href: "https://commons.wikimedia.org/wiki/File:One_Pillar_Pagoda_in_Hanoi,_Vietnam_(25708058514).jpg"
+  },
+  {
+    title: "Trang An Landscape Complex, Ninh Binh Province, Vietnam",
+    creator: "Jakub Hałun",
+    license: "CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1433_5283.jpg"
+  },
+  {
+    title: "Ha Long Bay, Vietnam, View from above",
+    creator: "Vyacheslav Argenberg",
+    license: "CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam,_View_from_above.jpg"
+  },
+  {
+    title: "Hội An, Chùa Cầu, 2020-01 CN-03",
+    creator: "Steffen Schmitz",
+    license: "CC BY-SA 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-03.jpg"
+  },
+  {
+    title: "Golden Bridge, Da Nang (I)",
+    creator: "Supanut Arunoprayote",
+    license: "CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Golden_Bridge,_Da_Nang_(I).jpg"
+  },
+  {
+    title: "Oficina Central de Correos, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 06",
+    creator: "Diego Delso",
+    license: "CC BY-SA 3.0",
+    href: "https://commons.wikimedia.org/wiki/File:Oficina_Central_de_Correos,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_06.JPG"
+  },
+  {
+    title: "Ha Long Bay, Vietnam, Islands",
+    creator: "Vyacheslav Argenberg",
+    license: "CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam,_Islands.jpg"
+  },
+  {
+    title: "Golden Gate Bridge at Purple sunset",
+    creator: "Umer Sayyam",
+    license: "CC0",
+    href: "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_Purple_sunset.jpg"
   }
 ] as const;
 

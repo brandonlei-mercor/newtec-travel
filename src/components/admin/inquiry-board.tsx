@@ -39,6 +39,8 @@ export type AdminInquiry = {
   }[];
   visaInterest: boolean;
   selectedOffer: string | null;
+  /** The packaged tour this request is for, by name. Null on a flight request. */
+  tourName: string | null;
   specialAssistance: string | null;
   customerNotes: string | null;
   notificationState: "PENDING" | "SENT" | "FAILED" | null;
@@ -285,6 +287,11 @@ function InquiryCard({
         <h3 className="text-base font-semibold">
           {inquiry.givenName} {inquiry.familyName}
         </h3>
+        {inquiry.tourName ? (
+          <span className="rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[color:var(--brand)]">
+            Tour
+          </span>
+        ) : null}
         {showNotificationState && inquiry.notificationState === "FAILED" ? (
           <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-900">
             {NOTIFICATION_LABELS.FAILED}
@@ -312,6 +319,7 @@ function InquiryCard({
             {inquiry.email}
           </a>
         </Detail>
+        {inquiry.tourName ? <Detail label="Tour">{inquiry.tourName}</Detail> : null}
         <Detail label="Trip">
           {inquiry.origin} to {inquiry.destination}
           <br />

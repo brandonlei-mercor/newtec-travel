@@ -8,6 +8,7 @@ import { listInquiries } from "@/modules/inquiries/queries";
 import { ADMIN_LOGIN_PATH } from "@/shared/admin-routes";
 import { COMPANY } from "@/shared/company";
 import { env } from "@/shared/env";
+import { isTourSlug, TOURS } from "@/shared/tours";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +76,7 @@ function serialize(inquiry: Awaited<ReturnType<typeof listInquiries>>[number]) {
     })),
     visaInterest: inquiry.visaInterest,
     selectedOffer: inquiry.selectedOffer,
+    tourName: inquiry.tour !== null && isTourSlug(inquiry.tour) ? TOURS[inquiry.tour].name : null,
     specialAssistance: inquiry.specialAssistance,
     customerNotes: inquiry.customerNotes,
     notificationState: inquiry.notificationState

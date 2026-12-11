@@ -1,6 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { isTourOpen, TOURS } from "@/shared/tours";
 import { seedOfferCache, type SeededOffer } from "./helpers/offer-cache";
+
+/** The tour tests only make sense while the fixed departure still takes requests. */
+const tourIsOpen = () => isTourOpen(TOURS["vietnam-classic-discovery"]);
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "local-admin-password";
 
@@ -40,6 +44,62 @@ test.describe("customer experience", () => {
     await expect(
       page.getByRole("contentinfo").getByRole("link", { name: "Reviews" })
     ).toHaveAttribute("href", "https://www.yelp.com/biz/newtec-travel-agency-daly-city");
+  });
+
+  test("the homepage and the tours page lead to the tour", async ({ page }) => {
+    test.skip(!tourIsOpen(), "the Vietnam Classic Discovery departure has closed");
+    for (const path of ["/en", "/en/tours"]) {
+      await page.goto(path);
+      await expect(
+        page.getByRole("link", { name: "See the Vietnam Classic Discovery journey" })
+      ).toHaveAttribute("href", "/en/tours/vietnam-classic-discovery");
+    }
+  });
+
+  test("a tour opens from its card, shows its days, and can be requested", async ({ page }) => {
+    test.skip(!tourIsOpen(), "the Vietnam Classic Discovery departure has closed");
+    await page.goto("/en/tours");
+    await page.getByRole("link", { name: "See the Vietnam Classic Discovery journey" }).click();
+    await expect(page).toHaveURL(/\/en\/tours\/vietnam-classic-discovery$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Vietnam Classic Discovery" })
+    ).toBeVisible();
+    await expect(page.getByText("$4,200").first()).toBeVisible();
+    await expect(page.getByText("Per person, all-inclusive").first()).toBeVisible();
+
+    // Everything the price covers is said once, plainly, and nothing is listed as extra.
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Everything is included." })
+    ).toBeVisible();
+    await expect(page.getByText("your Vietnam visa").first()).toBeVisible();
+    await expect(page.getByText("Not included")).toHaveCount(0);
+
+    // The journey is read by scrolling: each place has its own chapter and days.
+    const daNang = page.getByRole("heading", { level: 3, name: "Da Nang" });
+    await daNang.scrollIntoViewIfNeeded();
+    await expect(daNang).toBeVisible();
+    await expect(
+      page.getByText("Ba Na Hills, the Golden Bridge and Linh Ung Pagoda")
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Request this tour" }).first().click();
+    const form = page.getByRole("dialog", { name: "Request this tour" });
+    await expect(form).toBeVisible();
+
+    // Nothing goes out until the required fields and both consents are there.
+    await form.getByRole("button", { name: "Send request" }).click();
+    await expect(form.getByText("Please fill this in").first()).toBeVisible();
+
+    await form.getByLabel("First name").fill("Ana");
+    await form.getByLabel("Last name").fill("Nguyen");
+    await form.getByLabel("Phone", { exact: true }).fill("(415) 555-0142");
+    await form.getByLabel("Email", { exact: true }).fill("ana.tour@example.test");
+    await form.getByRole("switch", { name: "Quote Business Class" }).click();
+    await form.getByLabel(/service messages about this request/).check();
+    await form.getByLabel(/authorized to provide trip details/).check();
+    await form.getByRole("button", { name: "Send request" }).click();
+
+    await expect(page).toHaveURL(/\/en\/request\/received\?reference=TV-/);
   });
 
   test("an unprefixed visit lands in English", async ({ page }) => {
@@ -219,13 +279,17 @@ test.describe("customer experience", () => {
       "/en/terms",
       "/en/accessibility",
       "/en/photo-credits",
+      "/en/tours",
+      "/en/tours/vietnam-classic-discovery",
       "/vi",
       `/vi${checkout}`,
       "/vi/flights",
       "/vi/privacy",
       "/vi/terms",
       "/vi/accessibility",
-      "/vi/photo-credits"
+      "/vi/photo-credits",
+      "/vi/tours",
+      "/vi/tours/vietnam-classic-discovery"
     ]) {
       await page.goto(path);
       const result = await new AxeBuilder({ page }).analyze();

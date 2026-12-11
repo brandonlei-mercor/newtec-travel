@@ -11,7 +11,8 @@
     "skip": "Chuyển đến nội dung chính",
     "brandTagline": "Người lo vé Mỹ–Việt Nam cho anh chị",
     "reviews": "Đánh giá",
-    "searchCta": "Tìm chuyến bay"
+    "searchCta": "Tìm chuyến bay",
+    "tours": "Tour du lịch"
   },
   "Footer": {
     "tagline": "Tôi lo trọn chuyến đi giữa Mỹ và Việt Nam cho anh chị: vé máy bay, chỗ ngồi, giấy tờ và từng chi tiết nhỏ ở giữa.",
@@ -32,7 +33,8 @@
     "specialistEyebrow": "Rất vui được làm quen",
     "specialistTitle": "Anh chị có tôi, từ lời nhắn đầu tiên đến khi chuyến đi kết thúc — và cả những chuyến sau nữa.",
     "specialistBody": "Tôi là Hanh Newtec. Suốt ba chục năm nay tôi thu xếp các chuyến bay giữa vùng Vịnh và Việt Nam từ cùng một văn phòng nhỏ ở Daly City. Nhiều gia đình tìm đến tôi từ những ngày đầu đến nay vẫn tìm tôi trước tiên, và nhiều người đã thành bạn bè. Ngày bay, giá vé, chỗ ngồi, giấy tờ, mã QR trước khi đến và tấm vé của anh chị đều qua tay tôi, không bao giờ qua một hệ thống tự động.",
-    "specialistCta": "Gửi yêu cầu cho tôi"
+    "specialistCta": "Gửi yêu cầu cho tôi",
+    "tourEyebrow": "Hành trình đặc biệt"
   },
   "Inquiry": {
     "eyebrow": "Sắp xong rồi",
@@ -271,5 +273,184 @@
       "section3Title": "Cho tôi biết khi gặp trở ngại",
       "section3Body": "Anh chị gửi email cho tôi kèm trang, thiết bị, trình duyệt và mô tả ngắn về vấn đề. Tôi sẽ tìm cách khác để hỗ trợ anh chị ngay trong lúc lo sửa."
     }
+  },
+  "Tours": {
+    "indexEyebrow": "Hành trình đặc biệt",
+    "indexTitle": "Về Việt Nam, để tôi lo hết",
+    "indexDescription": "Khởi hành cố định từ San Francisco, trọn gói: vé máy bay, khách sạn, xe đưa đón, ăn uống, tham quan và visa.",
+    "openLabel": "Xem hành trình {name}",
+    "back": "Tất cả hành trình",
+    "request": "Đăng ký tour này",
+    "journeyEyebrow": "Hành trình",
+    "journeyTitle": "Mười bốn ngày, thong thả",
+    "dayLabel": "Ngày {day}",
+    "starsLabel": "{count, plural, =4 {Bốn sao} =5 {Năm sao} other {# sao}}",
+    "close": "Đóng",
+    "upgradeEyebrow": "Nâng hạng tùy chọn",
+    "upgradeTitle": "Nâng tầm chuyến đi.",
+    "upgradeSubtitle": "Nâng lên hạng Thương gia bất cứ lúc nào.",
+    "cabinLabel": "Hạng ghế",
+    "economy": "Phổ thông",
+    "business": "Thương gia",
+    "economyLine": "Mỗi người, trọn gói",
+    "businessTitle": "Liên hệ tôi",
+    "businessLine": "Để biết giá hạng Thương gia",
+    "includedTitle": "Mọi thứ đều đã bao gồm.",
+    "goodToKnowTitle": "Cần biết",
+    "closingTitle": "Khi nào anh chị sẵn sàng.",
+    "form": {
+      "title": "Đăng ký tour này",
+      "givenName": "Tên",
+      "familyName": "Họ",
+      "phone": "Số điện thoại",
+      "email": "Email",
+      "adults": "Người lớn",
+      "children": "Trẻ em",
+      "decrease": "Bớt một: {label}",
+      "increase": "Thêm một: {label}",
+      "business": "Báo giá hạng Thương gia",
+      "prefer": "Cách liên lạc tiện nhất",
+      "preferPhone": "Gọi điện",
+      "preferEmail": "Gửi email",
+      "send": "Gửi yêu cầu",
+      "sending": "Đang gửi",
+      "noCharge": "Không thu tiền ở đây. Tôi xác nhận giá và mọi chi tiết với anh chị trước.",
+      "errors": {
+        "required": "Vui lòng điền mục này",
+        "email": "Vui lòng kiểm tra lại email",
+        "phone": "Vui lòng kiểm tra lại số điện thoại",
+        "consent": "Vui lòng đánh dấu ô này",
+        "submit": "Chưa gửi được. Anh chị thử lại, hoặc gửi email cho tôi."
+      },
+      "sent": "Đã gửi yêu cầu",
+      "childrenHint": "Dưới 12 tuổi"
+    },
+    "classicDiscovery": {
+      "name": "Vietnam Classic Discovery",
+      "tagline": "Trọn gói mọi thứ, từ San Francisco đi và về.",
+      "badge": "14 ngày · Tháng 4, 2027",
+      "dates": "14 ngày · 1 đến 14 tháng 4, 2027",
+      "summary": "Trọn gói · Phú Quốc, Vịnh Hạ Long, Hội An",
+      "metaDescription": "Hành trình 14 ngày khắp Việt Nam từ San Francisco, trọn gói: vé máy bay khứ hồi, khách sạn, xe đưa đón, ăn uống, tham quan có hướng dẫn và visa. 4.200 USD mỗi người.",
+      "goodToKnowList": [
+        "Hạng Thương gia là khoản tùy chọn duy nhất; mọi thứ khác đã có trong giá.",
+        "Khách sạn có thể được thay bằng nơi tương đương.",
+        "Các điểm dừng ở đảo và du thuyền tùy thời tiết.",
+        "Gửi yêu cầu chưa giữ chỗ. Tôi xác nhận mọi chi tiết với anh chị trước."
+      ],
+      "included": "<hl>Vé máy bay khứ hồi</hl> từ San Francisco và <hl>mọi chặng bay trong Việt Nam</hl>. <hl>Mười một đêm</hl> ở khách sạn bốn và năm sao, trong đó một đêm trên <hl>du thuyền Vịnh Hạ Long</hl>. <hl>Mọi chuyến xe đưa đón</hl>, <hl>mọi bữa ăn</hl>, <hl>mọi chuyến tham quan có hướng dẫn và vé vào cửa</hl>, cùng <hl>visa Việt Nam</hl> của anh chị.",
+      "includedCloser": "Không phải tự đặt gì, không phải cộng thêm gì. Anh chị chỉ việc tận hưởng Việt Nam, đẹp đẽ và thoải mái.",
+      "chapters": {
+        "phuQuoc": {
+          "name": "Phú Quốc",
+          "mood": "Thị trấn hoàng hôn, những vịnh nhỏ yên bình và cáp treo vượt biển.",
+          "stay": "Wyndham Garden Grandworld",
+          "days": [
+            {
+              "day": "1–2",
+              "text": "Bay từ San Francisco"
+            },
+            {
+              "day": "3",
+              "text": "Thị trấn Hoàng Hôn và show Symphony of the Sea"
+            },
+            {
+              "day": "4",
+              "text": "Vinpearl Safari, VinWonders và Grand World"
+            },
+            {
+              "day": "5",
+              "text": "Đi cano khám phá đảo, rồi cáp treo Hòn Thơm"
+            }
+          ]
+        },
+        "hanoi": {
+          "name": "Hà Nội",
+          "mood": "Nghìn năm lịch sử, thong thả trên chiếc xích lô.",
+          "stay": "May De Ville Corner Hotel",
+          "days": [
+            {
+              "day": "6",
+              "text": "Chùa Một Cột, Hồ Hoàn Kiếm, xích lô dạo phố cổ và múa rối nước"
+            }
+          ]
+        },
+        "ninhBinh": {
+          "name": "Ninh Bình",
+          "mood": "Núi đá vôi soi bóng trên mặt nước tĩnh lặng.",
+          "stay": "The Reed Ninh Bình",
+          "days": [
+            {
+              "day": "7",
+              "text": "Cố đô Hoa Lư, rồi thuyền nan xuôi Tràng An"
+            }
+          ]
+        },
+        "haLong": {
+          "name": "Vịnh Hạ Long",
+          "mood": "Một đêm trên vịnh, giữa hai nghìn hòn đảo.",
+          "stay": "Du thuyền Ambassador",
+          "days": [
+            {
+              "day": "8",
+              "text": "Lên du thuyền, chèo kayak hoặc bơi, ăn tối ngắm hoàng hôn"
+            },
+            {
+              "day": "9",
+              "text": "Buổi sáng trên vịnh, rồi bay vào Đà Nẵng"
+            }
+          ]
+        },
+        "hoiAn": {
+          "name": "Hội An",
+          "mood": "Ánh đèn lồng trên sông, phố cổ như dừng lại theo thời gian.",
+          "stay": "Nesta Danang",
+          "days": [
+            {
+              "day": "10",
+              "text": "Ngũ Hành Sơn, thuyền thúng Cẩm Thanh, Chùa Cầu và thả đèn hoa đăng"
+            }
+          ]
+        },
+        "daNang": {
+          "name": "Đà Nẵng",
+          "mood": "Khí trời Bà Nà, rồi một ngày dài bên biển.",
+          "stay": "Nesta Danang",
+          "days": [
+            {
+              "day": "11",
+              "text": "Bà Nà Hills, Cầu Vàng và chùa Linh Ứng"
+            },
+            {
+              "day": "12",
+              "text": "Một ngày tự do ở biển Mỹ Khê"
+            }
+          ]
+        },
+        "saigon": {
+          "name": "Sài Gòn",
+          "mood": "Buổi tối cuối cùng ở thành phố, rồi về nhà.",
+          "stay": "T-Ritz Saigon",
+          "days": [
+            {
+              "day": "13",
+              "text": "Bưu điện Thành phố, Dinh Độc Lập và chợ Bến Thành"
+            },
+            {
+              "day": "14",
+              "text": "Buổi sáng tự do, rồi bay về San Francisco"
+            }
+          ]
+        }
+      }
+    },
+    "orWrite": "Hoặc viết cho tôi tại",
+    "indexEmpty": "Hiện chưa có chuyến khởi hành nào. Anh chị viết cho tôi, tôi sẽ báo chuyến tiếp theo.",
+    "closed": "Chuyến này đã đóng đăng ký.",
+    "closedLine": "Viết cho tôi để biết chuyến tiếp theo:",
+    "allInclusive": "trọn gói",
+    "perPersonAllInclusive": "Mỗi người, trọn gói",
+    "includedEyebrow": "Trọn gói",
+    "daysRange": "Ngày {first} đến {last}"
   }
 }

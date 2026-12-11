@@ -8,6 +8,7 @@ type SiteHeaderProps = {
   labels: {
     home: string;
     flights: string;
+    tours: string;
     searchCta: string;
     reviews: string;
     language: string;
@@ -37,6 +38,9 @@ export function SiteHeader({ locale, labels }: SiteHeaderProps) {
         >
           <Link className={navLinkClassName} href="/flights">
             {labels.flights}
+          </Link>
+          <Link className={navLinkClassName} href="/tours">
+            {labels.tours}
           </Link>
           <a
             className={navLinkClassName}
@@ -86,6 +90,9 @@ export function SiteHeader({ locale, labels }: SiteHeaderProps) {
             <nav aria-label={labels.menu} className="grid divide-y divide-[var(--line)]">
               <Link className="px-2 py-4 text-sm font-medium no-underline" href="/flights">
                 {labels.flights}
+              </Link>
+              <Link className="px-2 py-4 text-sm font-medium no-underline" href="/tours">
+                {labels.tours}
               </Link>
               <a
                 className="px-2 py-4 text-sm font-medium no-underline"

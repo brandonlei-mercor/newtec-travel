@@ -293,6 +293,51 @@ describe("inquiry intake", () => {
     expect(await listInquiries(database.db)).toHaveLength(1);
   });
 
+  it("stores a tour request with its tour and mails it under the tour's name", async () => {
+    await createInquiry(
+      database.db,
+      inquiryInput({
+        tour: "vietnam-classic-discovery",
+        departureDate: "2027-04-01",
+        returnDate: "2027-04-14",
+        flexibility: "EXACT",
+        cabinPreference: "BUSINESS",
+        passengers: undefined,
+        visaInterest: true,
+        contact: { ...inquiryInput().contact, preferredLanguage: "en" }
+      }),
+      {
+        idempotencyKey: "key-tour",
+        notificationRecipient: AGENCY_MAILBOX,
+        sendNotificationEmail: true,
+        now: NOW
+      }
+    );
+
+    const [stored] = await listInquiries(database.db);
+    expect(stored?.tour).toBe("vietnam-classic-discovery");
+    expect(stored?.cabin).toBe("BUSINESS");
+
+    await handlers.notify_inquiry({ notificationId: await pendingNotificationId() });
+    const [message] = emailSender.sent;
+    expect(message?.subject).toContain("Vietnam Classic Discovery");
+    expect(message?.text).toContain("Tour: Vietnam Classic Discovery");
+  });
+
+  it("refuses a tour the agency does not sell, even past the contract", async () => {
+    // The column check is the last line: a slug that skipped the Zod parse
+    // still cannot reach the table.
+    await createInquiry(database.db, inquiryInput(), {
+      idempotencyKey: "key-unknown-tour",
+      notificationRecipient: AGENCY_MAILBOX,
+      sendNotificationEmail: false,
+      now: NOW
+    });
+    await expect(
+      database.db.update(inquiries).set({ tour: "vietnam-grand-tour" })
+    ).rejects.toThrow();
+  });
+
   it("welcomes the customer and copies the agency onto the same thread", async () => {
     await createInquiry(database.db, inquiryInput({ notes: "Prefers a morning departure" }), {
       idempotencyKey: "key-2",

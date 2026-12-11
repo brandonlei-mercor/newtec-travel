@@ -11,7 +11,8 @@
     "skip": "Skip to main content",
     "brandTagline": "Your friend for US–Vietnam flights",
     "reviews": "Reviews",
-    "searchCta": "Find flights"
+    "searchCta": "Find flights",
+    "tours": "Tours"
   },
   "Footer": {
     "tagline": "I look after the whole trip between the US and Vietnam for you: the flights, the seats you sit in, the documents, and every little thing in between.",
@@ -32,7 +33,8 @@
     "specialistEyebrow": "Nice to meet you",
     "specialistTitle": "You get me, from your first message until the trip is over — and for every trip after that.",
     "specialistBody": "I’m Hanh Newtec, and I’ve been arranging flights between the Bay Area and Vietnam from the same little office in Daly City for three decades. A lot of the families who wrote to me at the beginning still come to me first today, and many of them have become friends. Your dates, your fare, your seats, your documents, your pre-arrival QR code, and your ticket all go through me, never through a booking engine.",
-    "specialistCta": "Send me your request"
+    "specialistCta": "Send me your request",
+    "tourEyebrow": "Signature journey"
   },
   "Inquiry": {
     "eyebrow": "Almost there",
@@ -271,5 +273,184 @@
       "section3Title": "Tell me about a barrier",
       "section3Body": "Email me with the page, your device, your browser, and a short description of what went wrong. I will find another way to help you straight away while I get it fixed."
     }
+  },
+  "Tours": {
+    "indexEyebrow": "Signature journeys",
+    "indexTitle": "Vietnam, all taken care of",
+    "indexDescription": "Fixed departures from San Francisco with everything included: flights, hotels, transfers, meals, tours and your visa.",
+    "openLabel": "See the {name} journey",
+    "back": "All journeys",
+    "request": "Request this tour",
+    "journeyEyebrow": "The journey",
+    "journeyTitle": "Fourteen days, at an easy pace",
+    "dayLabel": "Day {day}",
+    "starsLabel": "{count, plural, =4 {Four-star} =5 {Five-star} other {#-star}}",
+    "close": "Close",
+    "upgradeEyebrow": "Optional upgrade",
+    "upgradeTitle": "Elevate your journey.",
+    "upgradeSubtitle": "Upgrade to Business Class anytime.",
+    "cabinLabel": "Cabin",
+    "economy": "Economy",
+    "business": "Business",
+    "economyLine": "Per person, all-inclusive",
+    "businessTitle": "Contact me",
+    "businessLine": "For the Business Class price",
+    "includedTitle": "Everything is included.",
+    "goodToKnowTitle": "Good to know",
+    "closingTitle": "Ready when you are.",
+    "form": {
+      "title": "Request this tour",
+      "givenName": "First name",
+      "familyName": "Last name",
+      "phone": "Phone",
+      "email": "Email",
+      "adults": "Adults",
+      "children": "Children",
+      "decrease": "One fewer: {label}",
+      "increase": "One more: {label}",
+      "business": "Quote Business Class",
+      "prefer": "Best way to reach you",
+      "preferPhone": "Call me",
+      "preferEmail": "Email me",
+      "send": "Send request",
+      "sending": "Sending",
+      "noCharge": "Nothing is charged here. I confirm the price and every detail with you first.",
+      "errors": {
+        "required": "Please fill this in",
+        "email": "Please check this email address",
+        "phone": "Please check this phone number",
+        "consent": "Please tick this box",
+        "submit": "That did not send. Please try again, or email me."
+      },
+      "sent": "Request sent",
+      "childrenHint": "Under 12"
+    },
+    "classicDiscovery": {
+      "name": "Vietnam Classic Discovery",
+      "tagline": "Everything included, from San Francisco and back.",
+      "badge": "14 days · April 2027",
+      "dates": "14 days · April 1 to 14, 2027",
+      "summary": "Everything included · Phu Quoc, Ha Long Bay, Hoi An",
+      "metaDescription": "A 14-day trip through Vietnam from San Francisco, with everything included: flights there and back, hotels, transfers, meals, guided tours and your visa. $4,200 per person.",
+      "goodToKnowList": [
+        "Business Class is the only optional extra; everything else is in the price.",
+        "Hotels may be swapped for comparable ones.",
+        "Island stops and the cruise depend on the weather.",
+        "Sending a request holds nothing yet. I confirm every detail with you first."
+      ],
+      "included": "<hl>Round-trip flights</hl> from San Francisco and <hl>every flight inside Vietnam</hl>. <hl>Eleven nights</hl> in four and five star hotels, one of them aboard a <hl>Ha Long Bay cruise</hl>. <hl>Every transfer</hl>, <hl>every meal</hl>, <hl>every guided tour and entry ticket</hl>, and <hl>your Vietnam visa</hl>.",
+      "includedCloser": "Nothing to book and nothing to add up. You simply enjoy Vietnam, beautifully and in comfort.",
+      "chapters": {
+        "phuQuoc": {
+          "name": "Phu Quoc",
+          "mood": "Sunset towns, quiet coves and a cable car over the sea.",
+          "stay": "Wyndham Garden Grandworld",
+          "days": [
+            {
+              "day": "1–2",
+              "text": "Fly from San Francisco"
+            },
+            {
+              "day": "3",
+              "text": "Sunset Town and the Symphony of the Sea show"
+            },
+            {
+              "day": "4",
+              "text": "Vinpearl Safari, VinWonders and Grand World"
+            },
+            {
+              "day": "5",
+              "text": "Island hopping by speedboat, then the Hon Thom cable car"
+            }
+          ]
+        },
+        "hanoi": {
+          "name": "Hanoi",
+          "mood": "A thousand years of history, at the pace of a cyclo.",
+          "stay": "May De Ville Corner Hotel",
+          "days": [
+            {
+              "day": "6",
+              "text": "One Pillar Pagoda, Hoan Kiem Lake, a cyclo through the Old Quarter and the water puppets"
+            }
+          ]
+        },
+        "ninhBinh": {
+          "name": "Ninh Binh",
+          "mood": "Limestone peaks reflected in still water.",
+          "stay": "The Reed Ninh Binh",
+          "days": [
+            {
+              "day": "7",
+              "text": "The ancient capital of Hoa Lu, then a sampan through Trang An"
+            }
+          ]
+        },
+        "haLong": {
+          "name": "Ha Long Bay",
+          "mood": "A night on the water among two thousand islands.",
+          "stay": "Ambassador Cruise",
+          "days": [
+            {
+              "day": "8",
+              "text": "Board the cruise, kayak or swim, and dinner at sunset"
+            },
+            {
+              "day": "9",
+              "text": "Morning on the bay, then fly to Da Nang"
+            }
+          ]
+        },
+        "hoiAn": {
+          "name": "Hoi An",
+          "mood": "Lantern light on the river, in a town that time forgot.",
+          "stay": "Nesta Danang",
+          "days": [
+            {
+              "day": "10",
+              "text": "Marble Mountains, a basket boat in Cam Thanh, the Japanese Covered Bridge and a lantern boat at night"
+            }
+          ]
+        },
+        "daNang": {
+          "name": "Da Nang",
+          "mood": "Mountain air at Ba Na, then a long day on the beach.",
+          "stay": "Nesta Danang",
+          "days": [
+            {
+              "day": "11",
+              "text": "Ba Na Hills, the Golden Bridge and Linh Ung Pagoda"
+            },
+            {
+              "day": "12",
+              "text": "A free day on My Khe Beach"
+            }
+          ]
+        },
+        "saigon": {
+          "name": "Saigon",
+          "mood": "One last evening in the city, then home.",
+          "stay": "T-Ritz Saigon",
+          "days": [
+            {
+              "day": "13",
+              "text": "Central Post Office, Reunification Palace and Ben Thanh Market"
+            },
+            {
+              "day": "14",
+              "text": "A free morning, then fly home to San Francisco"
+            }
+          ]
+        }
+      }
+    },
+    "orWrite": "Or write to me at",
+    "indexEmpty": "No departures are open right now. Write to me and I will tell you about the next one.",
+    "closed": "This departure has closed.",
+    "closedLine": "Write to me for the next one:",
+    "allInclusive": "all-inclusive",
+    "perPersonAllInclusive": "Per person, all-inclusive",
+    "includedEyebrow": "All-inclusive",
+    "daysRange": "Days {first} to {last}"
   }
 }

@@ -3,6 +3,7 @@ import path from "node:path";
 import type { EmailAttachment, EmailMessage } from "@/server/integrations/email-sender";
 import { EMAIL_AIRLINE_MARK, EMAIL_LOCKUP } from "@/shared/brand-artwork";
 import { COMPANY } from "@/shared/company";
+import { isTourSlug, TOURS, type Tour } from "@/shared/tours";
 import {
   offerSummaryBlock,
   offerSummaryLines,
@@ -82,6 +83,8 @@ const COPY = {
     greeting: (name: string) => `Hi ${name},`,
     intro:
       "This is Hanh. I have your request in front of me and I am checking the fare and the seats now. I will come back to you myself with what I find.",
+    tourIntro: (tour: string) =>
+      `This is Hanh. I have your request for ${tour} in front of me, and I am checking the rooms and the flights now. I will come back to you myself with what I find.`,
     detailsTitle: "Your request",
     closing:
       "Everything above is what you sent me. If something is wrong, or you want to move a date, just reply to this email — it comes straight to me, and we can keep the whole trip in this one thread.",
@@ -91,6 +94,7 @@ const COPY = {
       "This request does not hold a seat. I confirm the fare and every detail with you before your ticket is issued.",
     labels: {
       reference: "Reference",
+      tour: "Tour",
       route: "Route",
       trip: "Trip",
       dates: "Dates",
@@ -124,6 +128,8 @@ const COPY = {
     greeting: (name: string) => `Chào anh chị ${name},`,
     intro:
       "Tôi là Hanh. Tôi đã nhận được yêu cầu của anh chị và đang kiểm tra giá vé cùng chỗ ngồi. Tôi sẽ đích thân trả lời anh chị khi có kết quả.",
+    tourIntro: (tour: string) =>
+      `Tôi là Hanh. Tôi đã nhận được yêu cầu tour ${tour} của anh chị và đang kiểm tra phòng cùng chuyến bay. Tôi sẽ đích thân trả lời anh chị khi có kết quả.`,
     detailsTitle: "Yêu cầu của anh chị",
     closing:
       "Bên trên là những gì anh chị đã gửi cho tôi. Nếu có chỗ nào chưa đúng hoặc anh chị muốn dời ngày, cứ trả lời ngay email này — thư đến thẳng chỗ tôi, và mình giữ trọn chuyến đi trong cùng một dòng thư.",
@@ -133,6 +139,7 @@ const COPY = {
       "Yêu cầu này chưa giữ chỗ. Tôi sẽ xác nhận giá vé và từng chi tiết với anh chị trước khi xuất vé.",
     labels: {
       reference: "Mã yêu cầu",
+      tour: "Tour du lịch",
       route: "Hành trình",
       trip: "Loại vé",
       dates: "Ngày bay",
@@ -296,6 +303,17 @@ function airlineMarks(selected: StoredOffer | null): Map<string, AirlineMark> {
 
 type Row = { label: string; value: string; lines?: string[] };
 
+/** The tour a request is for, if any, looked up in code rather than read from the row as text. */
+function tourOf(inquiry: InquiryRecord): Tour | null {
+  return inquiry.tour !== null && isTourSlug(inquiry.tour) ? TOURS[inquiry.tour] : null;
+}
+
+/** A tour is rooms and flights, not a fare and seats, so it is introduced as one. */
+function introFor(inquiry: InquiryRecord, locale: Locale): string {
+  const tour = tourOf(inquiry);
+  return tour ? COPY[locale].tourIntro(tour.name) : COPY[locale].intro;
+}
+
 function requestRows(inquiry: InquiryRecord, locale: Locale, selected: StoredOffer | null): Row[] {
   const copy = COPY[locale];
   const { labels } = copy;
@@ -308,8 +326,10 @@ function requestRows(inquiry: InquiryRecord, locale: Locale, selected: StoredOff
       ? copy.preferredPhone(inquiry.phone, inquiry.email)
       : copy.preferredEmail(inquiry.phone, inquiry.email);
 
+  const tour = tourOf(inquiry);
   const rows: Row[] = [
     { label: labels.reference, value: inquiry.reference },
+    ...(tour ? [{ label: labels.tour, value: tour.name }] : []),
     {
       label: labels.route,
       value: `${inquiry.origin} → ${DESTINATION_NAMES[locale][inquiry.destination]}`
@@ -469,7 +489,7 @@ function renderHtml(
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:${PAPER};border:1px solid ${LINE};">
       <tr><td style="padding:40px 40px 0;font-family:${FONT};color:${INK};font-size:15px;line-height:24px;">
         <p style="margin:0 0 16px;font-size:17px;font-weight:700;">${escapeHtml(copy.greeting(inquiry.givenName))}</p>
-        <p style="margin:0;">${escapeHtml(copy.intro)}</p>
+        <p style="margin:0;">${escapeHtml(introFor(inquiry, locale))}</p>
       </td></tr>
       ${offerPanel}
       <tr><td style="padding:32px 40px 0;font-family:${FONT};">
@@ -518,7 +538,7 @@ function renderText(inquiry: InquiryRecord, locale: Locale, selected: StoredOffe
   return [
     copy.greeting(inquiry.givenName),
     "",
-    copy.intro,
+    introFor(inquiry, locale),
     "",
     ...flight,
     `${copy.detailsTitle.toUpperCase()}`,
@@ -544,7 +564,11 @@ function renderText(inquiry: InquiryRecord, locale: Locale, selected: StoredOffe
  */
 export function composeInquiryWelcome(inquiry: InquiryRecord, agencyCopy: string): EmailMessage {
   const locale: Locale = inquiry.preferredLocale === "vi" ? "vi" : "en";
-  const route = `${inquiry.origin} → ${DESTINATION_NAMES[locale][inquiry.destination]}`;
+  // A tour request is filed under the tour's name, which is what the customer
+  // asked for; the flights inside it are the agency's to arrange.
+  const route =
+    tourOf(inquiry)?.name ??
+    `${inquiry.origin} → ${DESTINATION_NAMES[locale][inquiry.destination]}`;
   const lockup = lockupAttachment();
   // The flight the customer was looking at when they sent this, described the
   // way the checkout card described it back to them, so nothing they read on

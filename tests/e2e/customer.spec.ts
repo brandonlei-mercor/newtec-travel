@@ -184,8 +184,16 @@ test.describe("customer experience", () => {
     const newColumn = page.getByRole("region", { name: "New" });
     const processingColumn = page.getByRole("region", { name: "Processing" });
     await expect(newColumn).toContainText(reference);
+    const saved = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        /^\/api\/v1\/admin\/inquiries\/[^/]+\/status$/.test(new URL(response.url()).pathname)
+    );
     await card.getByRole("combobox").selectOption("PROCESSING");
     await expect(processingColumn).toContainText(reference);
+    // The card moves before the server answers, so a reload straight away can
+    // race the save and read the old column. Reload once the server has said yes.
+    expect((await saved).ok()).toBe(true);
 
     await page.reload();
     await expect(processingColumn).toContainText(reference);

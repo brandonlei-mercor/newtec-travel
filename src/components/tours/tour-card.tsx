@@ -16,7 +16,7 @@ export async function TourCard({ tour, priority = false }: { tour: Tour; priorit
   return (
     <TransitionLink
       aria-label={t("openLabel", { name })}
-      className="tour-card group relative isolate block h-[26rem] overflow-hidden rounded-[28px] text-white no-underline shadow-[0_30px_80px_rgb(16_35_63/18%)] sm:h-[34rem]"
+      className="tour-card group relative isolate block h-[26rem] overflow-hidden rounded-[28px] bg-[var(--tour-night)] text-white no-underline shadow-[0_30px_80px_rgb(16_35_63/18%)] sm:h-[34rem]"
       href={`/tours/${tour.slug}`}
     >
       <Image
